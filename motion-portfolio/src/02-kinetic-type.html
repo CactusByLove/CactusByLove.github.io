@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>02 — Чистое движение</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1920" height="1080"></canvas></div>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const c=document.getElementById('c'), ctx=c.getContext('2d');
+  const CREAM='#eee5d7', INK='#11110f', RED='#ff3b1f', BLUE='#1a44ff';
+  const word='ДВИЖЕНИЕ';
+  ctx.font='900 232px Unbounded';
+  const widths=[...word].map(ch=>ctx.measureText(ch).width);
+  const tracking=-7, total=widths.reduce((a,b)=>a+b,0)+tracking*(word.length-1);
+  const wordX=(1920-total)/2;
+  const TITLE_BASE=596, TITLE_SIZE=232;
+  function spaced(text,x,y,font,track,color,align='left',alpha=1){
+    ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; M.spacedText(ctx,text,x,y,track,align); ctx.restore();
+  }
+  function cropMarks(){
+    ctx.strokeStyle='rgba(17,17,15,.55)'; ctx.lineWidth=1.5;
+    const m=62, l=26;
+    [[m,m,1,1],[1920-m,m,-1,1],[m,1080-m,1,-1],[1920-m,1080-m,-1,-1]].forEach(([x,y,sx,sy])=>{
+      ctx.beginPath(); ctx.moveTo(x+sx*l,y); ctx.lineTo(x,y); ctx.lineTo(x,y+sy*l); ctx.stroke();
+    });
+  }
+  function render(t){
+    const tt=t>=8?0:t;
+    const rev=M.appear(tt,0,8,2.15,1.35,M.ease.outCubic);
+    ctx.fillStyle=CREAM; ctx.fillRect(0,0,1920,1080);
+    // faint registration grid
+    ctx.strokeStyle='rgba(17,17,15,.055)'; ctx.lineWidth=1;
+    for(let x=60;x<1920;x+=60){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1080); ctx.stroke(); }
+    for(let y=60;y<1080;y+=60){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1920,y); ctx.stroke(); }
+    // edge frame lines
+    ctx.strokeStyle='rgba(17,17,15,.85)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(72,150); ctx.lineTo(1848,150); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(72,936); ctx.lineTo(1848,936); ctx.stroke();
+    cropMarks();
+
+    // header
+    const meta=M.clamp(M.appear(tt,0,8,1.1,0.85));
+    ctx.globalAlpha=meta;
+    spaced('STUDY 02  /  KINETIC TYPE',88,108,'700 19px Commissioner',4.4,INK);
+    spaced('120 BPM  —  LOOP 08″',1832,108,'700 19px Commissioner',4.4,INK,'right');
+    ctx.fillStyle=RED; ctx.fillRect(1755,128,16,8); ctx.fillStyle=INK; ctx.fillRect(1779,128,16,8); ctx.fillStyle=BLUE; ctx.fillRect(1803,128,16,8);
+    // subheader strip
+    ctx.fillStyle=INK; ctx.fillRect(88,184,426,44);
+    spaced('ТЕКСТ КАК ОБЪЕКТ',108,213,'700 18px Commissioner',3.8,CREAM);
+    spaced('ФОРМА  /  РИТМ  /  СМЫСЛ',1832,213,'700 18px Commissioner',3.8,INK,'right');
+    ctx.globalAlpha=1;
+
+    // colored discs behind word (periodic for the loop)
+    const ang=(tt/8)*Math.PI*2;
+    const dx1=960+540*Math.cos(ang), dy1=548+30*Math.sin(ang*2);
+    const dx2=960+430*Math.cos(ang+2.2), dy2=590+42*Math.sin(ang+1.0);
+    const discScale=M.clamp(rev*1.15);
+    ctx.save();
+    ctx.fillStyle=RED; ctx.beginPath(); ctx.arc(dx1,dy1,158*discScale,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=BLUE; ctx.beginPath(); ctx.arc(dx2,dy2,86*discScale,0,Math.PI*2); ctx.fill();
+    // thin orbit line
+    ctx.strokeStyle='rgba(17,17,15,.5)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.ellipse(960,568,620*Math.max(.001,discScale),192,0,0,Math.PI*2); ctx.stroke();
+    ctx.restore();
+
+    // giant word, letter by letter
+    ctx.save();
+    ctx.font=`900 ${TITLE_SIZE}px Unbounded`; ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+    let x=wordX;
+    for(let i=0;i<word.length;i++){
+      const p=M.clamp(rev*1.7-i*0.062);
+      const e=M.ease.outExpo(p);
+      const breathe=Math.sin(tt*1.35+i*0.8)*4*rev;
+      const yoff=(1-e)*280+breathe;
+      const blkH=TITLE_SIZE*1.0;
+      // color block sweep behind each entering letter
+      if(e<.995){
+        const bh=blkH*(1-e);
+        ctx.fillStyle=[RED,BLUE,INK][i%3];
+        ctx.fillRect(x-5,TITLE_BASE-blkH,widths[i]+8,bh);
+      }
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x-8,TITLE_BASE-blkH-160,widths[i]+16,blkH+180); ctx.clip();
+      ctx.fillStyle=INK; ctx.fillText(word[i],x,TITLE_BASE+yoff);
+      ctx.restore();
+      x+=widths[i]+tracking;
+    }
+    ctx.restore();
+
+    // big outlined index 02 top right
+    ctx.save();
+    ctx.font='900 190px Unbounded'; ctx.textAlign='right'; ctx.lineWidth=2.2; ctx.strokeStyle='rgba(17,17,15,.18)';
+    ctx.strokeText('02',1836,392); ctx.restore();
+
+    // subline under word
+    const sub=M.appear(tt,0.85,8,1.0,1.15,M.ease.outCubic);
+    ctx.globalAlpha=sub;
+    spaced('МЕНЯЕТ ФОРМУ',960,700,'800 31px Unbounded',7.5,INK,'center');
+    ctx.strokeStyle=INK; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(330,688); ctx.lineTo(470,688); ctx.moveTo(330,688); ctx.lineTo(348,674); ctx.moveTo(330,688); ctx.lineTo(348,702); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(1590,688); ctx.lineTo(1450,688); ctx.moveTo(1590,688); ctx.lineTo(1572,674); ctx.moveTo(1590,688); ctx.lineTo(1572,702); ctx.stroke();
+    ctx.globalAlpha=1;
+
+    // blue marquee band
+    const bandA=M.appear(tt,0.45,8,0.9,1.0,M.ease.outCubic);
+    ctx.save();
+    ctx.fillStyle=BLUE; const bh=70*bandA; const by=782+(70-bh)/2; ctx.fillRect(0,by,1920,bh);
+    ctx.beginPath(); ctx.rect(0,by,1920,bh); ctx.clip();
+    ctx.font='800 30px Unbounded'; ctx.textBaseline='middle'; ctx.fillStyle=CREAM;
+    const phrase='ДВИЖЕНИЕ  ·  РИТМ  ·  ФОРМА  ·  СМЫСЛ  ·  ';
+    const pw=ctx.measureText(phrase).width;
+    const off=((tt/8)*pw*2)%pw;
+    for(let k=-1;k<8;k++) ctx.fillText(phrase,88+k*pw-off,by+bh/2+2);
+    ctx.restore();
+
+    // bottom meta
+    const fa=M.clamp(M.appear(tt,0,8,1.1,0.85));
+    ctx.globalAlpha=fa*.9;
+    spaced('ТИПОГРАФИЧЕСКИЙ ПЛАКАТ  /  2026',88,982,'600 17px Commissioner',4,INK);
+    spaced('MOTION STUDY — 02 / 10',1832,982,'600 17px Commissioner',4,INK,'right');
+    ctx.fillStyle=RED; ctx.beginPath(); ctx.arc(970,974,7,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=1;
+  }
+  window.initScene(render,{duration:8,fonts:['900 100px Unbounded','800 30px Unbounded','700 19px Commissioner','600 17px Commissioner']});
+})();
+</script>
+</body>
+</html>

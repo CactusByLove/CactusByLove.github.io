@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>05 — Orbital Identity</title>
+<link rel="stylesheet" href="shared.css">
+<style>canvas{background:#04060e}</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1920" height="1080"></canvas></div>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const c=document.getElementById('c'), ctx=c.getContext('2d');
+  const CX=960, CY=398;
+  function glowSprite(rgb){
+    const s=64, cv=document.createElement('canvas'); cv.width=cv.height=s; const g=cv.getContext('2d');
+    const gr=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+    gr.addColorStop(0,`rgba(${rgb},1)`); gr.addColorStop(.18,`rgba(${rgb},.85)`); gr.addColorStop(.45,`rgba(${rgb},.24)`); gr.addColorStop(1,`rgba(${rgb},0)`);
+    g.fillStyle=gr; g.fillRect(0,0,s,s); return cv;
+  }
+  const SP={
+    ice:glowSprite('200,232,255'), cyan:glowSprite('85,210,255'), violet:glowSprite('145,128,255'),
+    amber:glowSprite('255,186,110'), white:glowSprite('255,255,255')
+  };
+  const R=M.rng(505);
+  const parts=[];
+  const N=1320;
+  for(let i=0;i<N;i++){
+    const kind=i<760?0:(i<1180?1:2);
+    const p={
+      kind, a:R()*Math.PI*2, startR:240+R()*460, startZ:(R()-.5)*300,
+      delay:R()*0.48, size:kind===0?(1.4+R()*2.0):kind===1?(1.5+R()*2.2):(1.0+R()*1.4),
+      tw:R()*Math.PI*2, tws:.6+R()*1.6, mix:R(),
+      col: kind===0 ? (R()<.48?'ice':R()<.8?'cyan':'violet') : kind===1 ? (R()<.58?'amber':'cyan') : (R()<.6?'white':'cyan')
+    };
+    if(kind===0){ const j=i/760; p.y3=-1+2*(i+.5)/760; const rr=Math.sqrt(Math.max(0,1-p.y3*p.y3)); p.th=i*2.399963; p.sx=Math.cos(p.th)*rr; p.sz=Math.sin(p.th)*rr; p.Rs=162*(.86+.18*R()); }
+    if(kind===1){ p.th=(i-760)/420*Math.PI*2; p.Rr=295+28*Math.sin(p.th*3+1.1)+R()*18; p.z3=(R()-.5)*70; }
+    if(kind===2){ p.hr=330+R()*220; p.hth=R()*Math.PI*2; p.hy=(R()-.5)*260; }
+    parts.push(p);
+  }
+  function target(p,tt){
+    const t=(tt/8)*Math.PI*2;
+    if(p.kind===0){
+      const ay=tt*0.38+(p.mix-.5)*.2, ax=0.42+0.10*Math.sin(tt*0.45);
+      let x=p.sx*p.Rs, y=p.y3*p.Rs*0.96, z=p.sz*p.Rs;
+      let x1=x*Math.cos(ay)+z*Math.sin(ay), z1=-x*Math.sin(ay)+z*Math.cos(ay);
+      let y1=y*Math.cos(ax)-z1*Math.sin(ax), z2=y*Math.sin(ax)+z1*Math.cos(ax);
+      return {x:CX+x1, y:CY+y1, z:z2, k:1};
+    }
+    if(p.kind===1){
+      const th=p.th+tt*0.55;
+      let lx=Math.cos(th)*p.Rr, ly=Math.sin(th)*p.Rr*0.235, lz=p.z3+Math.sin(th)*42;
+      const tm=-0.36+0.04*Math.sin(tt*0.4);
+      const rx=lx*Math.cos(tm)-ly*Math.sin(tm), ry=lx*Math.sin(tm)+ly*Math.cos(tm);
+      return {x:CX+rx, y:CY+ry+18, z:lz, k:1};
+    }
+    const th=p.hth+tt*0.14;
+    return {x:CX+Math.cos(th)*p.hr, y:CY+p.hy+Math.sin(th)*p.hr*0.38, z:0, k:.7};
+  }
+  function startPos(p,tt){
+    const ang=p.a+ (1)*2.0 + tt*0.12;
+    return {x:CX+Math.cos(ang)*p.startR, y:CY+Math.sin(ang)*p.startR*0.64+p.startZ*0.25};
+  }
+  function spaced(text,x,y,font,track,color,align='left',alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; M.spacedText(ctx,text,x,y,track,align); ctx.restore(); }
+
+  function render(t){
+    const tt=t>=8?0:t;
+    const rev=M.appear(tt,0,8,2.35,1.35,M.ease.outCubic);
+    // deep-space background
+    let bg=ctx.createRadialGradient(CX,CY,20,CX,CY,1080); bg.addColorStop(0,'#101a3a'); bg.addColorStop(.38,'#070b1b'); bg.addColorStop(1,'#02030a');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,1920,1080);
+    // nebula glows
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    let g=ctx.createRadialGradient(CX-210,CY-80,0,CX-210,CY-80,480); g.addColorStop(0,`rgba(70,90,220,${.14+.05*Math.sin(tt*.7)})`); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,1920,1080);
+    let g2=ctx.createRadialGradient(CX+260,CY+90,0,CX+260,CY+90,460); g2.addColorStop(0,`rgba(0,150,220,${.10+.04*Math.sin(tt*.6+1)})`); g2.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g2; ctx.fillRect(0,0,1920,1080);
+    ctx.restore();
+    // static starfield with twinkle
+    const Rstar=M.rng(44);
+    for(let i=0;i<170;i++){
+      const x=Rstar()*1920, y=Rstar()*1080, s=Rstar()*1.8+.4, ph=Rstar()*6.28;
+      ctx.fillStyle=`rgba(190,220,255,${(.12+.35*(.5+.5*Math.sin(tt*1.1+ph)))*M.clamp(rev*1.4)})`;
+      ctx.fillRect(x,y,s,s);
+    }
+    // orbit guide ellipse (drawn behind particles)
+    const guideA=M.clamp(rev*1.2);
+    ctx.save(); ctx.translate(CX,CY+18); ctx.rotate(-0.36+0.04*Math.sin(tt*0.4)); ctx.strokeStyle=`rgba(130,210,255,${.24*guideA})`; ctx.lineWidth=1.2; ctx.setLineDash([2,11]);
+    ctx.beginPath(); ctx.ellipse(0,0,360,84,0,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+
+    // particles
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    for(const p of parts){
+      const prog=M.clamp(rev*1.75-p.delay);
+      const e=M.ease.inOutCubic(prog);
+      const tgt=target(p,tt), st=startPos(p,tt);
+      // swirl path: rotate start position around center as it travels inward
+      const sw=(1-e)*2.6*(1-p.startR/760);
+      const dx=st.x-CX, dy=st.y-CY;
+      const rx=CX+dx*Math.cos(sw)-dy*Math.sin(sw), ry=CY+dx*Math.sin(sw)+dy*Math.cos(sw);
+      const x=M.lerp(rx,tgt.x,e), y=M.lerp(ry,tgt.y,e);
+      // depth fade: far particles smaller and dimmer; keep all visible
+      const depth=(p.kind===0? tgt.z/180 : 0);
+      const tw=.6+.4*Math.sin(tt*p.tws+p.tw);
+      const alpha=M.clamp(prog*1.65)*(.42+.55*tw)*(M.clamp(.78+depth*.32, .42, 1.12))* (p.kind===2?.6:1);
+      const s=(p.size*(.7+.55*e))*(1+depth*.16)*3.4;
+      const sp=SP[p.col];
+      ctx.globalAlpha=Math.max(0,Math.min(1,alpha));
+      ctx.drawImage(sp,x-s/2,y-s/2,s,s);
+    }
+    ctx.restore();
+
+    // core glow / flare at center
+    ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=.8*rev;
+    let cg=ctx.createRadialGradient(CX,CY,0,CX,CY,240); cg.addColorStop(0,'rgba(120,170,255,.25)'); cg.addColorStop(.4,'rgba(70,110,230,.08)'); cg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=cg; ctx.fillRect(CX-260,CY-260,520,520);
+    // horizontal anamorphic streak
+    let stg=ctx.createLinearGradient(CX-430,0,CX+430,0); stg.addColorStop(0,'rgba(120,200,255,0)'); stg.addColorStop(.5,'rgba(190,230,255,.68)'); stg.addColorStop(1,'rgba(120,200,255,0)');
+    ctx.fillStyle=stg; ctx.fillRect(CX-430,CY-2,860,4);
+    ctx.restore();
+
+    // HUD marks around emblem
+    ctx.save(); ctx.globalAlpha=.85*guideA; ctx.strokeStyle='rgba(150,225,255,.55)'; ctx.lineWidth=1.5;
+    [[CX-395,CY-230,1,1],[CX+395,CY-230,-1,1],[CX-395,CY+230,1,-1],[CX+395,CY+230,-1,-1]].forEach(([x,y,sx,sy])=>{
+      ctx.beginPath(); ctx.moveTo(x+sx*34,y); ctx.lineTo(x,y); ctx.lineTo(x,y+sy*18); ctx.stroke();
+    });
+    ctx.restore();
+
+    // header/footer
+    const metaA=M.clamp(M.appear(tt,0,8,1.15,0.9));
+    ctx.globalAlpha=metaA*.9;
+    spaced('ORBITAL IDENTITY  /  05',88,104,'600 19px Commissioner',4.4,'#dfeaff');
+    spaced('1 320 PARTICLES  ·  30 FPS',1832,104,'600 18px Commissioner',4,'#dfeaff','right');
+    ctx.fillStyle='rgba(160,200,255,.25)'; ctx.fillRect(88,130,1744,1);
+    spaced('PARTICLE SYSTEM  /  ORBITA',88,1034,'500 17px Commissioner',4,'#aebbd3');
+    spaced('MOTION STUDY — 05 / 10',1832,1034,'500 17px Commissioner',4,'#aebbd3','right');
+    ctx.globalAlpha=1;
+
+    // big word ORBITA
+    const titleA=M.appear(tt,1.15,8,1.0,1.12,M.ease.outCubic);
+    if(titleA>0.001){
+      ctx.save();
+      const txt='ORBITA'; const fs=162; ctx.font=`800 ${fs}px Unbounded`;
+      ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+      const ws=[...txt].map(ch=>ctx.measureText(ch).width); const tr=16; const totalW=ws.reduce((a,b)=>a+b,0)+tr*(txt.length-1);
+      let x=(1920-totalW)/2;
+      const grad=ctx.createLinearGradient(0,742,0,892); grad.addColorStop(0,'#ffffff'); grad.addColorStop(.4,'#cfe7ff'); grad.addColorStop(.7,'#83d8ff'); grad.addColorStop(1,'#b5a6ff');
+      for(let i=0;i<txt.length;i++){
+        const p=M.clamp(titleA*1.55-i*.07), e=M.ease.outExpo(p);
+        ctx.save(); ctx.beginPath(); ctx.rect(x-10,730,ws[i]+20,190); ctx.clip();
+        ctx.fillStyle=grad; ctx.fillText(txt[i],x,866+(1-e)*120);
+        ctx.restore(); x+=ws[i]+tr;
+      }
+      ctx.restore();
+      const sa=M.appear(tt,1.65,8,0.9,1.0,M.ease.outCubic);
+      ctx.globalAlpha=sa;
+      spaced('СИСТЕМЫ В ДВИЖЕНИИ',960,932,'600 21px Commissioner',11,'#b9dcff','center');
+      ctx.fillStyle='rgba(140,210,255,.45)'; ctx.fillRect(430,923,330*sa,1.1); ctx.fillRect(1160,923,330*sa,1.1);
+      ctx.globalAlpha=1;
+    }
+  }
+  window.initScene(render,{duration:8,fonts:['800 100px Unbounded','600 20px Commissioner','500 17px Commissioner']});
+})();
+</script>
+</body>
+</html>

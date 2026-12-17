@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>07 — Neon Signal</title>
+<link rel="stylesheet" href="shared.css">
+<style>canvas{background:#050506}</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1920" height="1080"></canvas></div>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const c=document.getElementById('c'), ctx=c.getContext('2d');
+  const ACID='#c8ff2e', MAG='#ff2d95', CYAN='#39e7ff', INK='#050506', WHITE='#f3f2e9';
+  const CW=1920, CH=620;
+  // pre-render content (glitch slices source)
+  let cvW,cvC,cvM,cvA;
+  function tinted(src,color){ const cv=document.createElement('canvas'); cv.width=CW; cv.height=CH; const x=cv.getContext('2d'); x.drawImage(src,0,0); x.globalCompositeOperation='source-in'; x.fillStyle=color; x.fillRect(0,0,CW,CH); return cv; }
+  function buildContent(){
+    cvW=document.createElement('canvas'); cvW.width=CW; cvW.height=CH; const g=cvW.getContext('2d');
+    g.fillStyle=WHITE; g.textBaseline='alphabetic'; g.textAlign='left'; g.font='900 276px Unbounded';
+    g.fillText('SIGNAL',104,418);
+    g.fillStyle=ACID; g.fillRect(112,456,760,72);
+    g.fillStyle=INK; g.font='800 31px Unbounded'; g.fillText('ПЕРЕХВАТ  /  КАНАЛ 07',136,503);
+    g.fillStyle=WHITE; g.font='700 24px Commissioner'; M.spacedText(g,'НЕЗАВИСИМОЕ ВЕЩАНИЕ  ·  24 / 7',110,572,5.2);
+    g.fillStyle=MAG; g.fillRect(110,592,520,5);
+    g.font='900 430px Unbounded'; g.strokeStyle=WHITE; g.lineWidth=3; g.strokeText('07',1320,500);
+    cvC=tinted(cvW,CYAN); cvM=tinted(cvW,MAG); cvA=tinted(cvW,ACID);
+  }
+  function bump(t,c,w){ const x=(t-c)/w; return Math.exp(-x*x); }
+  function spaced(text,x,y,font,track,color,align='left',alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; M.spacedText(ctx,text,x,y,track,align); ctx.restore(); }
+  const scan=document.createElement('canvas'); scan.width=4; scan.height=4; { const q=scan.getContext('2d'); q.fillStyle='rgba(0,0,0,.20)'; q.fillRect(0,2,4,2); }
+  const scanPat=ctx.createPattern(scan,'repeat');
+
+  function render(t){
+    if(!cvW) buildContent();
+    const tt=t>=8?0:t;
+    const rev=M.appear(tt,0,8,2.2,1.35,M.ease.outCubic);
+    const edge=1-rev;
+    const bursts=bump(tt,0.62,.075)+bump(tt,1.38,.085)+bump(tt,2.24,.08)+bump(tt,4.08,.065)+bump(tt,5.12,.08)+bump(tt,5.96,.065)+bump(tt,7.18,.08);
+    const amp=M.clamp(5+edge*180+bursts*75,0,230);
+    const alpha=M.clamp(rev*1.35);
+    ctx.fillStyle=INK; ctx.fillRect(0,0,1920,1080);
+    // background grid / noise bars
+    ctx.save(); ctx.globalAlpha=.6*alpha;
+    for(let i=0;i<7;i++){
+      const y=140+i*118; ctx.strokeStyle='rgba(57,231,255,.055)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1920,y); ctx.stroke();
+    }
+    // moving scan bar
+    const sy=(tt*180)%1080;
+    let sg=ctx.createLinearGradient(0,sy-70,0,sy+5); sg.addColorStop(0,'rgba(57,231,255,0)'); sg.addColorStop(.85,'rgba(57,231,255,.08)'); sg.addColorStop(1,'rgba(57,231,255,.22)');
+    ctx.fillStyle=sg; ctx.fillRect(0,sy-70,1920,75);
+    ctx.restore();
+
+    // radar top-right
+    if(alpha>0.01){
+      const rcx=1640, rcy=236, rr=136;
+      ctx.save(); ctx.globalAlpha=alpha*.9; ctx.translate(rcx,rcy);
+      ctx.strokeStyle='rgba(57,231,255,.35)'; ctx.lineWidth=1.5;
+      [rr,rr*.66,rr*.33].forEach(r=>{ ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.stroke(); });
+      ctx.beginPath(); ctx.moveTo(-rr,0); ctx.lineTo(rr,0); ctx.moveTo(0,-rr); ctx.lineTo(0,rr); ctx.stroke();
+      const ang=-1.2+tt*1.3;
+      const rg=ctx.createRadialGradient(0,0,0,0,0,rr); rg.addColorStop(0,'rgba(200,255,46,.38)'); rg.addColorStop(1,'rgba(200,255,46,0)');
+      ctx.fillStyle=rg; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,rr,ang-0.45,ang); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle=ACID; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr); ctx.stroke();
+      ctx.fillStyle=ACID; ctx.beginPath(); ctx.arc(Math.cos(0.9)*rr*.62, Math.sin(0.9)*rr*.62, 4,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+
+    // glitch slices of content
+    if(alpha>0.01){
+      ctx.save(); ctx.globalAlpha=alpha;
+      const R=M.rng(700+Math.floor(tt*30)*17);
+      const baseY=128, bandH=CH;
+      let y=0;
+      while(y<bandH){
+        const hh= (bursts>.35? 8+R()*20 : 14+R()*16);
+        const y2=Math.min(bandH,y+hh); const bh=y2-y;
+        let off=(R()-.5)*amp;
+        if(R()<.06+bursts*.22) off+=(R()-.5)*amp*1.8;
+        const dy=bh;
+        ctx.drawImage(cvW,0,y,CW,bh,off,baseY+y+(bursts>.5&&R()<.12?(R()-.5)*18:0),CW,bh);
+        if(amp>14 && R()<.28+bursts*.3){
+          const sx=8+amp*.05;
+          ctx.globalCompositeOperation='lighter';
+          ctx.globalAlpha=alpha*.55;
+          ctx.drawImage(cvC,0,y,CW,bh,off+sx,baseY+y,CW,bh);
+          ctx.globalAlpha=alpha*.42;
+          ctx.drawImage(cvM,0,y,CW,bh,off-sx,baseY+y,CW,bh);
+          ctx.globalAlpha=alpha;
+          ctx.globalCompositeOperation='source-over';
+        }
+        y=y2;
+      }
+      // acid noise bars during bursts
+      if(bursts>.22){
+        ctx.globalCompositeOperation='lighter';
+        for(let k=0;k<10; k++){
+          const bx=R()*1920, by=baseY+R()*bandH, bw=120+R()*760, bh=2+R()*7;
+          ctx.fillStyle=k%2?MAG:CYAN; ctx.globalAlpha=alpha*(.18+bursts*.45); ctx.fillRect(bx,by,bw,bh);
+        }
+      }
+      ctx.restore();
+    }
+
+    // waveform strip bottom
+    if(alpha>0.01){
+      const wy=858, wh=112;
+      ctx.save(); ctx.globalAlpha=alpha*.92; ctx.fillStyle='rgba(5,6,8,.72)'; ctx.fillRect(84,wy,1752,wh);
+      ctx.strokeStyle='rgba(57,231,255,.23)'; ctx.lineWidth=1.2; ctx.strokeRect(84,wy,1752,wh);
+      for(let x=84;x<=1836;x+=73.5){ ctx.strokeStyle='rgba(57,231,255,.09)'; ctx.beginPath(); ctx.moveTo(x,wy); ctx.lineTo(x,wy+wh); ctx.stroke(); }
+      // waveform
+      ctx.beginPath();
+      for(let x=104;x<=1816;x+=5){
+        const u=(x-104)/1712;
+        const env=.25+.75*Math.pow(Math.sin(u*Math.PI),1.3);
+        const v=(Math.sin(u*38+tt*10)*.55+Math.sin(u*91-tt*17)*.25+Math.sin(u*13+tt*3.3)*.5)*env*(bursts?.55+bursts*.5:1);
+        const yy=wy+wh/2+v*34;
+        x===104?ctx.moveTo(x,yy):ctx.lineTo(x,yy);
+      }
+      ctx.strokeStyle=ACID; ctx.lineWidth=2.6; ctx.shadowColor=ACID; ctx.shadowBlur=9; ctx.stroke(); ctx.shadowBlur=0;
+      // frequency ticks
+      ctx.font='600 12px Consolas'; ctx.fillStyle='rgba(57,231,255,.7)'; ctx.fillText('48.0',92,wy-8); ctx.fillText('88.6 MHz',884,wy-8); ctx.fillText('108.0',1778,wy-8);
+      ctx.restore();
+    }
+
+    // HUD text and frame
+    if(alpha>0.01){
+      ctx.save(); ctx.globalAlpha=alpha*.92;
+      const live=.45+.55*Math.sin(tt*5.5)>0.2;
+      ctx.fillStyle=MAG; ctx.beginPath(); ctx.arc(104,82,8,0,Math.PI*2); ctx.fill();
+      spaced('LIVE FEED  /  CH 07',124,89,'700 20px Consolas',2.8,WHITE);
+      spaced('SIGNAL LOCK  ·  88.6 MHz',1836,89,'700 20px Consolas',2.8,WHITE,'right');
+      ctx.fillStyle='rgba(57,231,255,.26)'; ctx.fillRect(84,112,1752,1);
+      // corner brackets
+      ctx.strokeStyle=ACID; ctx.lineWidth=2.2;
+      [[64,130,1,1],[1856,130,-1,1],[64,1010,1,-1],[1856,1010,-1,-1]].forEach(([x,y,sx,sy])=>{ ctx.beginPath(); ctx.moveTo(x+sx*30,y); ctx.lineTo(x,y); ctx.lineTo(x,y+sy*20); ctx.stroke(); });
+      const fr=Math.floor(tt*30); const tc=`00:00:${String(Math.floor(fr/30)).padStart(2,'0')}:${String(fr%30).padStart(2,'0')}`;
+      spaced(tc,96,1040,'700 19px Consolas',3,ACID);
+      spaced('RGB SHIFT  ·  SCANLINES  ·  DATA BURST',960,1040,'600 16px Consolas',3.2,'rgba(243,242,233,.72)','center');
+      spaced('STUDY 07 / 10  —  NEON SIGNAL',1836,1040,'700 19px Consolas',3,ACID,'right');
+      ctx.restore();
+    }
+    // scanlines overlay
+    if(alpha>0.01){ ctx.save(); ctx.globalAlpha=alpha*.38; ctx.fillStyle=scanPat; ctx.fillRect(0,0,1920,1080); ctx.restore(); }
+    // vignette
+    ctx.save(); let vg=ctx.createRadialGradient(960,540,430,960,540,1160); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.58)'); ctx.fillStyle=vg; ctx.fillRect(0,0,1920,1080); ctx.restore();
+  }
+  window.initScene(render,{duration:8,fonts:['900 100px Unbounded','800 31px Unbounded','700 24px Commissioner','700 20px Consolas','600 16px Consolas']});
+})();
+</script>
+</body>
+</html>

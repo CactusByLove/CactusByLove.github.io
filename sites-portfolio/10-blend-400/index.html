@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLEND 400 — портативный блендер. Смузи без розетки</title>
+  <meta name="description" content="BLEND 400 — портативный блендер 400 мл: 6 лезвий, 20 000 об/мин, зарядка USB-C. Смузи, коктейли и пюре за 30 секунд. Демо-сайт для портфолио.">
+  <meta name="theme-color" content="#ff5b8f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="brand-box">BLEND</span><span class="brand-num">400</span></a>
+      <nav class="desk-nav" aria-label="Основная навигация"><a href="#builder">Рецепт</a><a href="#features">Почему BLEND</a><a href="#how">Как это работает</a><a href="#buy">Купить</a></nav>
+      <div class="header-actions">
+        <button class="bag-btn" type="button" data-open-drawer><span>Корзина</span><b class="cart-count" data-cart-count>0</b></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню"><span class="menu-lines" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu>
+    <div class="container">
+      <p class="eyebrow">BLEND 400 · портативный блендер</p>
+      <nav aria-label="Мобильная навигация"><a href="#builder">Рецепт</a><a href="#features">Почему BLEND</a><a href="#how">Как это работает</a><a href="#buy">Купить</a></nav>
+      <p class="mobile-note">400 мл · 6 лезвий · USB-C</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-shapes" aria-hidden="true"><span class="shape sh-1"></span><span class="shape sh-2"></span><span class="shape sh-3"></span><span class="shape sh-4"></span></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-pill">портативный блендер · 400 мл</span>
+          <h1>СМУЗИ<br><span>БЕЗ РОЗЕТКИ.</span></h1>
+          <p class="hero-lead">BLEND 400: 6 лезвий, 20 000 оборотов в минуту и зарядка USB-C. Смузи каждое утро — где угодно.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#buy">Выбрать BLEND <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#builder">Собрать смузи</a></div>
+          <div class="hero-tags"><span>400 мл</span><span>6 лезвий</span><span>USB-C</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-frame"><img src="assets/hero.svg" alt="Портативный блендер BLEND 400 с розовым смузи"></div>
+          <div class="hero-sticker st-a">30 сек</div>
+          <div class="hero-sticker st-b">20 000 об/мин</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>6 ЛЕЗВИЙ</span><i>✦</i><span>20 000 ОБ/МИН</span><i>✦</i><span>USB-C</span><i>✦</i><span>400 МЛ</span><i>✦</i><span>СМУЗИ ЗА 30 СЕКУНД</span><i>✦</i><span>6 ЛЕЗВИЙ</span><i>✦</i><span>20 000 ОБ/МИН</span><i>✦</i><span>USB-C</span><i>✦</i><span>400 МЛ</span><i>✦</i><span>СМУЗИ ЗА 30 СЕКУНД</span><i>✦</i></div></div>
+
+    <section class="section builder" id="builder">
+      <div class="container">
+        <div class="sec-head reveal"><p class="eyebrow">Конструктор завтрака</p><h2>Собери свой<br><span>смузи.</span></h2><p>Выбери основу, жидкость и добавку — получишь вкусный рецепт для BLEND 400.</p></div>
+        <div class="builder-grid">
+          <div class="builder-controls reveal">
+            <div class="choose-group"><span class="choose-label">01 · Основа</span><div class="choose-row" role="group" aria-label="Основа"><button class="choose-btn is-active" type="button" data-base="banana">Банан</button><button class="choose-btn" type="button" data-base="berries">Ягоды</button><button class="choose-btn" type="button" data-base="mango">Манго</button></div></div>
+            <div class="choose-group"><span class="choose-label">02 · Жидкость</span><div class="choose-row" role="group" aria-label="Жидкость"><button class="choose-btn is-active" type="button" data-liquid="milk">Молоко</button><button class="choose-btn" type="button" data-liquid="water">Вода</button><button class="choose-btn" type="button" data-liquid="yogurt">Йогурт</button></div></div>
+            <div class="choose-group"><span class="choose-label">03 · Добавка</span><div class="choose-row" role="group" aria-label="Добавка"><button class="choose-btn is-active" type="button" data-boost="oats">Овсянка</button><button class="choose-btn" type="button" data-boost="nuts">Орехи</button><button class="choose-btn" type="button" data-boost="honey">Мёд</button></div></div>
+            <p class="builder-note">Демо-рецепт для портфолио. Проверьте аллергены и вкусы под себя.</p>
+          </div>
+          <div class="recipe-card reveal" aria-live="polite">
+            <div class="recipe-top"><span class="recipe-tag">Рецепт № 01</span><span class="recipe-time">30 секунд</span></div>
+            <div class="recipe-art" aria-hidden="true"><span class="recipe-emoji" data-recipe-icon>БАНАН + МОЛОКО + ОВСЯНКА</span></div>
+            <h3 data-recipe-name>Банановый завтрак</h3>
+            <p data-recipe-desc>Мягкий и сытный смузи для быстрого утра. Загрузите всё в BLEND 400 и пробейте 30 секунд.</p>
+            <ul class="recipe-list" data-recipe-list></ul>
+            <a class="btn btn-primary btn-block" href="#buy">Хочу такой завтрак <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="sec-head reveal"><p class="eyebrow">Почему BLEND</p><h2>Три причины<br><span>взять с собой.</span></h2></div>
+        <div class="feat-grid">
+          <article class="feat-card feat-photo reveal"><img src="assets/detail.svg" alt="Деталь блендера BLEND 400"><span>6 лезвий</span></article>
+          <article class="feat-card feat-yellow reveal"><b>20 000</b><h3>об/мин</h3><p>Кремовая текстура без комочков. Измельчает ягоды, банан и даже лёд.</p></article>
+          <article class="feat-card feat-cyan reveal"><b>6</b><h3>лезвий</h3><p>Быстро справляются с ягодами, орехами и льдом.</p></article>
+          <article class="feat-card feat-pink reveal"><b>USB-C</b><h3>зарядка</h3><p>Заряжается от пауэрбанка, ноутбука или автомобильной зарядки.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="container how-grid">
+        <div class="how-copy reveal"><p class="eyebrow">Как это работает</p><h2>Три шага<br><span>до смузи.</span></h2><p>Быстрее, чем заваривается чай. Никаких розеток и лишней посуды.</p></div>
+        <div class="how-steps">
+          <div class="how-step reveal"><span>01</span><h3>Загрузи</h3><p>Положи ягоды, фрукты и жидкость в бутылку-чашу 400 мл.</p></div>
+          <div class="how-step reveal"><span>02</span><h3>Нажми</h3><p>Запусти блендер и подожди 30 секунд — лезвия сделают остальное.</p></div>
+          <div class="how-step reveal"><span>03</span><h3>Пей</h3><p>Бутылка-чаша готова к использованию. Можно брать с собой.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-copy reveal"><p class="eyebrow">Вопросы</p><h2>Коротко<br><span>о важном.</span></h2></div>
+        <div class="faq-list reveal">
+          <div class="acc-item is-open"><button class="acc-head" type="button" aria-expanded="true"><span>Сколько заряда хватает?</span><i class="acc-sign">+</i></button><div class="acc-panel"><div>В демо-концепции зарядка USB-C рассчитана на несколько смузи. Точное время работы зависит от ингредиентов и не указано в карточке товара.</div></div></div>
+          <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span>Можно ли измельчать лёд?</span><i class="acc-sign">+</i></button><div class="acc-panel"><div>Производитель демо-концепта заявляет, что шесть лезвий справляются с ягодами, бананом и даже льдом. Не загружайте слишком крупные куски.</div></div></div>
+          <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span>Какой объём бутылки?</span><i class="acc-sign">+</i></button><div class="acc-panel"><div>400 мл — удобный формат для одного смузи или коктейля. Бутылка-чаша становится стаканом.</div></div></div>
+          <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span>Это реальный товар?</span><i class="acc-sign">+</i></button><div class="acc-panel"><div>Нет, это демо-концепт для портфолио. Характеристики и цена вымышлены.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="buy" id="buy">
+      <div class="container buy-grid">
+        <div class="buy-media reveal"><div class="buy-frame"><img src="assets/detail.svg" alt="Портативный блендер BLEND 400"></div><span class="buy-badge">400 мл</span></div>
+        <div class="buy-copy reveal">
+          <p class="eyebrow">Готовь смузи</p>
+          <h2>СМУЗИ<br><span>ЗА 30 СЕКУНД.</span></h2>
+          <p>BLEND 400 · 400 мл · 6 лезвий · USB-C. Смузи, коктейль или детское пюре — быстрее, чем заваривается чай.</p>
+          <ul class="buy-list"><li>Объём 400 мл — бутылка-чаша</li><li>6 стальных лезвий</li><li>Скорость 20 000 об/мин</li><li>Зарядка USB-C</li></ul>
+          <div class="buy-price"><b>3 990 ₽</b><span>демо-цена</span></div>
+          <button class="btn btn-primary btn-block buy-btn" type="button" data-add data-name="Портативный блендер BLEND 400" data-variant="400 мл" data-price="3990">Выбрать BLEND <span aria-hidden="true">→</span></button>
+          <p class="buy-note">Демо-концепт для портфолио · характеристики и цена вымышлены</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top"><a class="brand footer-brand" href="#top"><span class="brand-box">BLEND</span><span class="brand-num">400</span></a><p>Смузи каждое утро — где угодно.</p><a href="mailto:hello@blend.example">hello@blend.example</a></div>
+    <div class="container footer-bottom"><span>© 2026 BLEND 400 · демо-сайт</span><span>Портфолио MultiTool</span></div>
+  </footer>
+
+  <div class="drawer" data-drawer aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="cart-head"><b>Корзина</b><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть корзину">×</button></div>
+      <div class="cart-items" data-cart-items></div>
+      <div class="cart-foot"><div class="cart-total"><span>Итого</span><b data-cart-total>0 ₽</b></div><button class="btn btn-primary btn-block" type="button" data-checkout>Оформить демо-заказ</button><p class="cart-note">Демо-корзина портфолио: оплата и доставка не подключены.</p></div>
+    </aside>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

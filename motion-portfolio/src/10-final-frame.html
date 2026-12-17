@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>10 — Final Frame</title>
+<link rel="stylesheet" href="shared.css">
+<style>canvas{background:#050506}</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1920" height="1080"></canvas></div>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const c=document.getElementById('c'), ctx=c.getContext('2d');
+  const BG='#050506', CREAM='#f2eee4', SILVER='#aeb3bd', RED='#ff3b1f', INK='#0b0b0d';
+  function spaced(text,x,y,font,track,color,align='left',alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; M.spacedText(ctx,text,x,y,track,align); ctx.restore(); }
+  let word='MOTION', letterW=null, letterTotal=0, fs=202, tr=7;
+  function measureWord(){
+    ctx.font=`800 ${fs}px Unbounded`; letterW=[...word].map(ch=>ctx.measureText(ch).width); letterTotal=letterW.reduce((a,b)=>a+b,0)+tr*(word.length-1);
+  }
+  function spike(r0,w0,r1,w1,r2){
+    ctx.beginPath(); ctx.moveTo(r0,w0); ctx.lineTo(r1,w1); ctx.lineTo(r2,0); ctx.lineTo(r1,-w1); ctx.lineTo(r0,-w0); ctx.closePath();
+  }
+  function render(t){
+    if(!letterW) measureWord();
+    const tt=t>=8?0:t;
+    const rev=M.appear(tt,0,8,2.15,1.35,M.ease.outCubic);
+    const edge=M.clamp(rev*1.45);
+    const alpha=M.clamp(rev*1.3);
+    // background
+    ctx.fillStyle=BG; ctx.fillRect(0,0,1920,1080);
+    let bg=ctx.createRadialGradient(960,470,40,960,470,1080); bg.addColorStop(0,`rgba(54,58,72,${.42*alpha+.08})`); bg.addColorStop(.48,`rgba(18,20,28,${.5*alpha+.15})`); bg.addColorStop(1,'rgba(5,5,6,1)'); ctx.fillStyle=bg; ctx.fillRect(0,0,1920,1080);
+    // tiny grain stars/specks
+    ctx.save(); ctx.globalCompositeOperation='lighter'; const R=M.rng(1010);
+    for(let i=0;i<70;i++){ const x=R()*1920,y=R()*1080,s=R()*1.7+.4,ph=R()*6.28; ctx.fillStyle=`rgba(240,235,220,${(.10+.28*(.5+.5*Math.sin(tt*1.3+ph)))*alpha})`; ctx.fillRect(x,y,s,s); }
+    ctx.restore();
+    // side film ticks
+    ctx.save(); ctx.globalAlpha=alpha*.35; ctx.strokeStyle=CREAM; ctx.lineWidth=1.2;
+    for(let i=0;i<22;i++){ const y=150+i*36; ctx.beginPath(); ctx.moveTo(58,y); ctx.lineTo(70,y); ctx.moveTo(1862,y); ctx.lineTo(1850,y); ctx.stroke(); }
+    ctx.restore();
+
+    const cx=960, cy=402;
+    // halo + two thin concentric rings
+    ctx.save(); ctx.globalAlpha=alpha;
+    let hg=ctx.createRadialGradient(cx,cy,10,cx,cy,340); hg.addColorStop(0,'rgba(255,250,240,.16)'); hg.addColorStop(.5,'rgba(255,250,240,.04)'); hg.addColorStop(1,'rgba(255,250,240,0)'); ctx.fillStyle=hg; ctx.fillRect(cx-350,cy-350,700,700);
+    ctx.strokeStyle='rgba(242,238,228,.22)'; ctx.lineWidth=1.4;
+    const ringP=M.ease.inOutCubic(M.clamp(rev*1.4));
+    ctx.beginPath(); ctx.arc(cx,cy,312,-Math.PI/2,-Math.PI/2+Math.PI*2*ringP); ctx.stroke();
+    ctx.strokeStyle='rgba(255,59,31,.6)'; ctx.lineWidth=2; ctx.setLineDash([3,13]);
+    ctx.beginPath(); ctx.arc(cx,cy,288,-Math.PI/2,-Math.PI/2+Math.PI*2*ringP-Math.PI*.35); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+
+    // star: two counter-rotating layers of 8 rays
+    if(alpha>0.01){
+      const spin=(tt/8)*Math.PI*2;
+      ctx.save(); ctx.translate(cx,cy); ctx.globalAlpha=alpha;
+      // back layer
+      const backP=M.ease.outExpo(M.clamp(rev*1.55-.12));
+      ctx.save(); ctx.rotate(-spin*1.15+Math.PI/8);
+      for(let i=0;i<8;i++){
+        const p=M.clamp(rev*1.6-.2-i*.035); const e=M.ease.outExpo(p); if(e<=0.001) continue;
+        ctx.save(); ctx.rotate(i*Math.PI/4);
+        spike(26,10,140,4,(210)*e*(i%2?0.86:1));
+        ctx.fillStyle=i%2?'rgba(174,179,189,.62)':'rgba(242,238,228,.42)'; ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+      // front layer
+      ctx.save(); ctx.rotate(spin);
+      for(let i=0;i<8;i++){
+        const p=M.clamp(rev*1.75-i*.055); const e=M.ease.outExpo(p); if(e<=0.001) continue;
+        ctx.save(); ctx.rotate(i*Math.PI/4);
+        const long=(i%2===0)?238:172; const rr2=Math.max(60,long*e);
+        spike(38,14,rr2*.68,4.6,rr2);
+        const g=ctx.createLinearGradient(38,0,rr2,0); g.addColorStop(0,i%2?SILVER:CREAM); g.addColorStop(.72,i%2?'#dfe3ea':CREAM); g.addColorStop(1,i%2?'#8e94a1':'#c3c7d0');
+        ctx.fillStyle=g; ctx.fill();
+        ctx.strokeStyle='rgba(5,5,6,.45)'; ctx.lineWidth=1.2; ctx.stroke();
+        ctx.restore();
+      }
+      // center red medallion
+      const ep=M.ease.outBack(M.clamp(rev*1.8-.13));
+      if(ep>0.01){
+        ctx.save(); ctx.scale(ep,ep);
+        ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(0,0,55,0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle=CREAM; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,0,55,0,Math.PI*2); ctx.stroke();
+        ctx.fillStyle=RED; ctx.beginPath(); ctx.arc(0,0,34,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle=CREAM; ctx.beginPath(); ctx.arc(0,0,8,0,Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+      // rotating circular microtype
+      ctx.save(); ctx.rotate(-spin*.72);
+      const ring='MOTION DESIGN  ·  2026  ·  TEN WORKS  ·  ';
+      ctx.font='700 17px Unbounded'; ctx.fillStyle=CREAM; ctx.textAlign='center'; ctx.textBaseline='middle';
+      const chars=[...ring]; const span=Math.PI*2/chars.length;
+      chars.forEach((ch,i)=>{ const a=i*span-Math.PI/2; ctx.save(); ctx.rotate(a+Math.PI/2); ctx.translate(0,-340); ctx.globalAlpha=alpha*.85; ctx.fillText(ch,0,0); ctx.restore(); });
+      ctx.restore();
+      ctx.restore();
+    }
+
+    // header meta
+    const metaA=M.clamp(M.appear(tt,0,8,1.1,.85));
+    ctx.globalAlpha=metaA*.9;
+    spaced('FINAL FRAME  /  10',92,84,'700 19px Commissioner',4.4,CREAM);
+    spaced('OUTRO IDENT  —  08″',1828,84,'700 19px Commissioner',4.4,CREAM,'right');
+    ctx.fillStyle='rgba(242,238,228,.26)'; ctx.fillRect(92,108,1736,1);
+    ctx.globalAlpha=1;
+
+    // kinetic title MOTION
+    const titleA=M.appear(tt,0.5,8,1.25,1.15,M.ease.outCubic);
+    if(titleA>0.001){
+      // red underline slab
+      const barE=M.ease.outExpo(M.clamp(titleA*1.25));
+      const baseY=890;
+      const totalW=letterTotal; let x0=960-totalW/2;
+      // red strip behind word segment
+      ctx.save(); ctx.fillStyle=RED; const bw=totalW*.64*M.ease.inOutCubic(M.clamp(titleA*1.15)); ctx.fillRect(960-bw/2,baseY+18,bw,22); ctx.restore();
+      ctx.save(); ctx.font=`800 ${fs}px Unbounded`; ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+      const grad=ctx.createLinearGradient(0,baseY-150,0,baseY+10); grad.addColorStop(0,'#ffffff'); grad.addColorStop(.55,CREAM); grad.addColorStop(1,'#bfc4ce');
+      let x=x0;
+      for(let i=0;i<word.length;i++){
+        const p=M.clamp(titleA*1.65-i*.075), e=M.ease.outExpo(p);
+        const sy=Math.max(.02, e);
+        ctx.save(); ctx.translate(x,baseY); ctx.scale(1,sy); ctx.translate(0,-0+ (1-e)*letterW[i]*0.0);
+        ctx.fillStyle=grad; ctx.fillText(word[i],0,0);
+        ctx.restore();
+        x+=letterW[i]+tr;
+      }
+      ctx.restore();
+      // small subtitle
+      const sa=M.appear(tt,1.25,8,1.0,1.05,M.ease.outCubic);
+      ctx.save(); ctx.globalAlpha=sa;
+      spaced('MOTION DESIGN  ·  2026  ·  TEN WORKS',960,950,'600 21px Commissioner',8.5,CREAM,'center');
+      ctx.fillStyle=RED; ctx.beginPath(); ctx.arc(358,943,6,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(1562,943,6,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+
+    const fa=M.clamp(M.appear(tt,0,8,1.15,.9));
+    ctx.globalAlpha=fa*.85; spaced('END OF REEL  /  LOOP TO START',92,1034,'600 16px Commissioner',4,CREAM); spaced('MULTITOOL  ·  2026',1828,1034,'600 16px Commissioner',4,CREAM,'right'); ctx.globalAlpha=1;
+    // vignette
+    ctx.save(); let vg=ctx.createRadialGradient(960,520,420,960,540,1180); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.55)'); ctx.fillStyle=vg; ctx.fillRect(0,0,1920,1080); ctx.restore();
+  }
+  window.initScene(render,{duration:8,fonts:['800 202px Unbounded','700 19px Commissioner','600 21px Commissioner']});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>06 — Lumen Editorial</title>
+<link rel="stylesheet" href="shared.css">
+<style>canvas{background:#eee4d3}</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1920" height="1080"></canvas></div>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const c=document.getElementById('c'), ctx=c.getContext('2d');
+  const PAPER='#eee4d3', INK='#171613', RED='#ef4a2b', BLUE='#2544ee', GOLD='#f2be3c', CREAM='#f8f1e3';
+  function spaced(text,x,y,font,track,color,align='left',alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; M.spacedText(ctx,text,x,y,track,align); ctx.restore(); }
+  function drawCircleArt(tt, rev){
+    const cx=1322, cy=636, R=286;
+    const sc=.72+.28*M.ease.outBack(M.clamp(rev*1.25));
+    const enter=M.clamp(rev*1.6);
+    if(enter<=0.002) return;
+    ctx.save();
+    ctx.translate(cx,cy); ctx.rotate(-0.22+(1-M.ease.outExpo(enter))*0.5 + Math.sin(tt*0.35)*0.015); ctx.scale(sc,sc);
+    // yellow offset block
+    ctx.fillStyle=GOLD; ctx.fillRect(-R-26,-R+36,R*2+52,R*2);
+    // orange disc
+    ctx.fillStyle=RED; ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI*2); ctx.fill();
+    // halftone dots clipped to circle
+    ctx.save(); ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI*2); ctx.clip();
+    const step=17;
+    for(let y=-R;y<=R;y+=step){
+      for(let x=-R;x<=R;x+=step){
+        const dx=x, dy=y, d=Math.sqrt(dx*dx+dy*dy)/R;
+        if(d>0.985) continue;
+        const wave=.5+.5*Math.sin(dx*0.028 + dy*0.021 + tt*1.4);
+        const edge=M.clamp((1-d)*1.5);
+        const r=Math.max(0, (2.2+5.4*(1-d)*wave)*edge);
+        if(r<0.5) continue;
+        ctx.fillStyle='rgba(23,22,19,.88)'; ctx.beginPath(); ctx.arc(x+(Math.round(y/step)%2?step/2:0),y,r,0,Math.PI*2); ctx.fill();
+      }
+    }
+    // subtle highlight arc
+    let gl=ctx.createLinearGradient(-R,-R,R*0.4,R*0.2); gl.addColorStop(0,'rgba(255,255,255,.22)'); gl.addColorStop(.4,'rgba(255,255,255,0)');
+    ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+    // rotating circular caption
+    const ring='LIGHT  ·  FORM  ·  RHYTHM  ·  STILLNESS  ·  ';
+    ctx.save(); ctx.rotate(tt*0.12); ctx.font='700 17px Commissioner'; ctx.fillStyle=CREAM; ctx.textAlign='center'; ctx.textBaseline='middle';
+    const chars=[...ring]; const span=Math.PI*2/chars.length;
+    chars.forEach((ch,i)=>{ const a=i*span-Math.PI/2; ctx.save(); ctx.rotate(a+Math.PI/2); ctx.translate(0,-R+30); ctx.fillText(ch,0,0); ctx.restore(); });
+    ctx.restore();
+    // tilted black label
+    ctx.save(); ctx.rotate(-0.24+0.02*Math.sin(tt*.8)); ctx.fillStyle=INK; ctx.fillRect(-118,-38,236,76);
+    ctx.font='800 30px Unbounded'; ctx.fillStyle=CREAM; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('LIGHT / 06',0,2); ctx.restore();
+    // offset cream mini disc
+    ctx.fillStyle=CREAM; ctx.beginPath(); ctx.arc(R*.66,-R*.52,44,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=INK; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(R*.66,-R*.52,44,0,Math.PI*2); ctx.stroke();
+    ctx.font='800 20px Unbounded'; ctx.fillStyle=INK; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('06',R*.66,-R*.52+1);
+    ctx.restore();
+  }
+  function render(t){
+    const tt=t>=8?0:t;
+    const rev=M.appear(tt,0,8,2.2,1.35,M.ease.outCubic);
+    ctx.fillStyle=PAPER; ctx.fillRect(0,0,1920,1080);
+    // editorial column guides
+    ctx.strokeStyle='rgba(23,22,19,.10)'; ctx.lineWidth=1;
+    [84,454,824,1194,1564,1836].forEach(x=>{ ctx.beginPath(); ctx.moveTo(x,112); ctx.lineTo(x,986); ctx.stroke(); });
+    ctx.strokeStyle='rgba(23,22,19,.88)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(84,112); ctx.lineTo(1836,112); ctx.moveTo(84,986); ctx.lineTo(1836,986); ctx.stroke();
+
+    // circular art behind masthead
+    drawCircleArt(tt, rev);
+
+    // top meta
+    const meta=M.clamp(M.appear(tt,0,8,1.1,0.85));
+    ctx.globalAlpha=meta;
+    spaced('LUMEN  —  ЖУРНАЛ О СВЕТЕ И ФОРМЕ',88,72,'700 17px Commissioner',3.6,INK);
+    spaced('ВЫПУСК 06  /  2026',1832,72,'700 17px Commissioner',3.6,INK,'right');
+    spaced('VISUAL ESSAY  ·  24 СТРАНИЦЫ',1832,148,'600 15px Commissioner',3.2,INK,'right');
+    ctx.globalAlpha=1;
+
+    // masthead LUMEN (Prata)
+    ctx.save();
+    ctx.font='400 294px Prata'; ctx.textBaseline='alphabetic'; ctx.textAlign='left'; ctx.fillStyle=INK;
+    const word='LUMEN'; const ws=[...word].map(ch=>ctx.measureText(ch).width); const tr=-4; const total=ws.reduce((a,b)=>a+b,0)+tr*(word.length-1);
+    let x=(1920-total)/2;
+    for(let i=0;i<word.length;i++){
+      const p=M.clamp(rev*1.65-i*.075), e=M.ease.outExpo(p);
+      ctx.save(); ctx.beginPath(); ctx.rect(x-12,132,ws[i]+24,310); ctx.clip();
+      ctx.fillText(word[i],x,412+(1-e)*270);
+      ctx.restore(); x+=ws[i]+tr;
+    }
+    ctx.restore();
+
+    // top-right small sticker
+    const sa=M.appear(tt,1.4,8,0.8,0.9,M.ease.outCubic);
+    ctx.save(); ctx.globalAlpha=sa; ctx.translate(1682,196); ctx.rotate(0.10);
+    ctx.fillStyle=RED; ctx.fillRect(-80,-26,160,52); ctx.fillStyle=CREAM; ctx.font='800 17px Unbounded'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('NEW ISSUE',0,1); ctx.restore();
+
+    // left column: italic kicker, big headline, copy
+    const ka=M.appear(tt,0.55,8,0.95,1.0,M.ease.outCubic);
+    ctx.save(); ctx.globalAlpha=ka;
+    ctx.font='italic 400 31px LiterataItalic'; ctx.fillStyle=INK; ctx.fillText('Свет как пауза между вспышками',88,534+(1-M.ease.outCubic(M.clamp(ka)))*18);
+    ctx.restore();
+    // headline lines
+    const h1=M.appear(tt,0.7,8,1.0,1.05,M.ease.outCubic);
+    ctx.save(); ctx.font='800 93px Unbounded'; ctx.fillStyle=INK; ctx.textBaseline='alphabetic';
+    const line1='ТИХИЙ', line2='СВЕТ';
+    ctx.save(); ctx.beginPath(); ctx.rect(76,604,520,105); ctx.clip(); ctx.fillText(line1,84,694+(1-M.ease.outExpo(M.clamp(h1*1.2)))*96); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(76,714,520,105); ctx.clip(); ctx.fillStyle=RED; ctx.fillText(line2,84,804+(1-M.ease.outExpo(M.clamp(h1*1.2-.16)))*96); ctx.restore();
+    ctx.restore();
+    // body copy lines
+    const ca=M.appear(tt,1.15,8,0.95,1.0,M.ease.outCubic);
+    ctx.save(); ctx.globalAlpha=ca;
+    ctx.font='500 18px Commissioner'; ctx.fillStyle='rgba(23,22,19,.84)';
+    const copy=[
+      'Как удержать внимание, когда всё движется?',
+      'Мы собрали десять историй о свете, тишине',
+      'и форме — от архитектуры до типографики.'
+    ];
+    copy.forEach((ln,i)=>ctx.fillText(ln,88,862+i*29));
+    spaced('ЧИТАТЬ ВЫПУСК  →',88,956,'700 16px Commissioner',3.2,INK);
+    ctx.restore();
+
+    // bottom index strip
+    const fa=M.clamp(M.appear(tt,0,8,1.15,0.9));
+    ctx.globalAlpha=fa*.9;
+    ctx.fillStyle=INK; ctx.fillRect(1482,884,354,44); ctx.fillStyle=CREAM; ctx.font='700 16px Commissioner'; M.spacedText(ctx,'ЛИСТАЙТЕ ВНУТРИ  /  06',1502,911,2.4);
+    spaced('EDITORIAL MOTION  —  STUDY 06 / 10',88,1034,'600 16px Commissioner',3.6,INK);
+    spaced('MULTITOOL  ·  2026',1832,1034,'600 16px Commissioner',3.6,INK,'right');
+    ctx.globalAlpha=1;
+  }
+  window.initScene(render,{duration:8,fonts:['400 100px Prata','italic 400 31px LiterataItalic','800 93px Unbounded','700 17px Commissioner','500 18px Commissioner','600 16px Commissioner']});
+})();
+</script>
+</body>
+</html>
+

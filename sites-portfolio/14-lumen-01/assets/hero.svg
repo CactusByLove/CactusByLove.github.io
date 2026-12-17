@@ -1,0 +1,27 @@
+<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lumhbg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#3B2438"/><stop offset=".55" stop-color="#1E1628"/><stop offset="1" stop-color="#0E0B15"/></radialGradient>
+    <radialGradient id="lumhhalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD48A" stop-opacity=".95"/><stop offset=".45" stop-color="#FFAE55" stop-opacity=".42"/><stop offset="1" stop-color="#FFAE55" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lumhcone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD184" stop-opacity=".82"/><stop offset=".6" stop-color="#FFB45E" stop-opacity=".25"/><stop offset="1" stop-color="#FFB45E" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lumhshade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD999"/><stop offset=".45" stop-color="#E48D48"/><stop offset="1" stop-color="#9A4D39"/></linearGradient>
+    <linearGradient id="lumhstem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F6A4E"/><stop offset=".5" stop-color="#F0C28B"/><stop offset="1" stop-color="#76513E"/></linearGradient>
+    <filter id="lumhblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#lumhbg)"/>
+  <g fill="none" stroke="#F5E6D3" stroke-width="1.4" opacity=".2"><path d="M60 860C140 590 310 320 500 150s360-80 450-40"/><path d="M90 900C170 650 330 400 520 230s320-70 410-40"/><circle cx="500" cy="540" r="430"/><circle cx="500" cy="540" r="365" stroke-dasharray="2 12"/></g>
+  <circle cx="500" cy="490" r="380" fill="url(#lumhhalo)" opacity=".75" filter="url(#lumhblur)"/>
+  <ellipse cx="500" cy="790" rx="270" ry="36" fill="#07050C" opacity=".6"/>
+  <path d="M356 470 282 792h436L644 470z" fill="url(#lumhcone)" opacity=".62"/>
+  <g>
+    <ellipse cx="500" cy="800" rx="176" ry="38" fill="#0D0A13" stroke="#8D664C" stroke-width="4"/>
+    <ellipse cx="500" cy="788" rx="132" ry="24" fill="#2B1B2A" stroke="#F0C28B" stroke-width="3"/>
+    <rect x="487" y="436" width="26" height="350" rx="13" fill="url(#lumhstem)"/>
+    <path d="M372 448c16-154 110-252 128-256 18 4 112 102 128 256z" fill="url(#lumhshade)" stroke="#FFE2B0" stroke-width="5"/>
+    <ellipse cx="500" cy="446" rx="128" ry="30" fill="#FFE4B4" stroke="#FFD18C" stroke-width="4"/>
+    <ellipse cx="500" cy="446" rx="86" ry="17" fill="#FFF3D8"/>
+    <path d="M412 400c18-92 62-154 88-190" fill="none" stroke="#FFE9C2" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <circle cx="500" cy="422" r="10" fill="#FFF6DF"/>
+    <path d="M486 674h28M486 696h28M486 718h28" stroke="#573C33" stroke-width="3" opacity=".8"/>
+  </g>
+  <g fill="#FFD48A"><circle cx="238" cy="602" r="5" opacity=".65"/><circle cx="176" cy="676" r="3" opacity=".5"/><circle cx="770" cy="612" r="4" opacity=".55"/><circle cx="812" cy="704" r="3" opacity=".45"/><circle cx="690" cy="252" r="3" opacity=".5"/><circle cx="332" cy="282" r="4" opacity=".45"/></g>
+</svg>

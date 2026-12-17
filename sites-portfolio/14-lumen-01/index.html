@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUMEN 01 — настольная лампа с тёплым и дневным светом</title>
+  <meta name="description" content="LUMEN 01 — настольная лампа с регулировкой температуры света 2700–6500 K, яркости 5–100% и тремя сценариями. Демо-сайт для портфолио.">
+  <meta name="theme-color" content="#17121f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <nav class="desk-nav nav-left" aria-label="Основная навигация"><a href="#control">Свет</a><a href="#scenarios">Сценарии</a></nav>
+      <a class="brand" href="#top">LUMEN <em>01</em></a>
+      <div class="header-right">
+        <a class="desk-link" href="#specs">Характеристики</a>
+        <a class="header-buy desk-link" href="#buy">Купить · 9 900 ₽</a>
+        <button class="bag-btn" type="button" data-open-drawer aria-label="Открыть корзину"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cart-count" data-cart-count>0</b></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню"><span class="menu-lines" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu>
+    <div class="container">
+      <p class="eyebrow">LUMEN 01 · настольная лампа</p>
+      <nav aria-label="Мобильная навигация"><a href="#control">Свет</a><a href="#scenarios">Сценарии</a><a href="#specs">Характеристики</a><a href="#buy">Купить</a></nav>
+      <p class="mobile-note">2700–6500 K · 3 сценария · USB-C</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Настольная лампа · 2700–6500 K</p>
+          <h1>СВЕТ<br><em>под</em><br><em>настроение.</em></h1>
+          <p class="hero-lead">Тёплый вечер, собранное утро или тихая ночь — LUMEN 01 подстраивает температуру света под ваш ритм.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#buy">Выбрать LUMEN 01 <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#control">Попробовать свет</a></div>
+          <div class="hero-chips"><span>3 сценария</span><span>USB-C</span><span>алюминий</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="hero-arch"><img src="assets/hero.svg" alt="Настольная лампа LUMEN 01 в тёплом свете"></div>
+          <div class="hero-chip chip-a"><b>8 Вт</b><span>LED</span></div>
+          <div class="hero-chip chip-b"><b>5–100%</b><span>яркость</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section control" id="control">
+      <div class="container">
+        <div class="control-head reveal"><p class="eyebrow">Попробуйте сами</p><h2>Один свет —<br><em>три настроения.</em></h2><p>Двигайте ползунки или выбирайте сценарий — свет на странице и лампа справа изменятся. Это демо-панель, она не управляет реальной лампой.</p></div>
+        <div class="control-grid" data-lamp-stage style="--lamp-color:#ffb45e;--lamp-brightness:.85">
+          <div class="lamp-stage reveal">
+            <div class="lamp-glow" aria-hidden="true"></div>
+            <div class="lamp-img"><img src="assets/detail.svg" alt="Настольная лампа LUMEN 01"></div>
+            <div class="lamp-readout"><span data-lamp-label>Вечерний свет</span><b><span data-lamp-k>2700</span> K</b><small><span data-lamp-pct>85</span>% яркости</small></div>
+          </div>
+          <div class="control-panel reveal">
+            <p class="eyebrow">Сценарий</p>
+            <div class="preset-row" role="group" aria-label="Сценарии света">
+              <button class="preset-btn" type="button" data-preset="morning"><span>Утро</span><small>6500 K</small></button>
+              <button class="preset-btn is-active" type="button" data-preset="evening"><span>Вечер</span><small>2700 K</small></button>
+              <button class="preset-btn" type="button" data-preset="night"><span>Ночь</span><small>5%</small></button>
+            </div>
+            <div class="control-group"><div class="control-label"><span>Температура света</span><b><span data-temp-out>2700</span> K</b></div><input class="lumen-range" type="range" min="2700" max="6500" step="100" value="2700" data-temp-range aria-label="Температура света в кельвинах"><div class="range-scale"><span>2700 · тепло</span><span>6500 · день</span></div></div>
+            <div class="control-group"><div class="control-label"><span>Яркость</span><b><span data-bright-out>85</span>%</b></div><input class="lumen-range" type="range" min="5" max="100" step="1" value="85" data-bright-range aria-label="Яркость в процентах"><div class="range-scale"><span>5%</span><span>100%</span></div></div>
+            <div class="control-copy" aria-live="polite"><h3 data-control-title>Мягкий уют</h3><p data-control-text>Тёплые 2700 K для книги, ужина и разговоров без резкого света.</p></div>
+            <p class="control-note">Демо-режим. Значения на панели меняют только оформление этого сайта.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section scenarios" id="scenarios">
+      <div class="container">
+        <div class="sec-head reveal"><p class="eyebrow">Три сценария</p><h2>Один светильник —<br><em>целый день.</em></h2></div>
+        <div class="scenario-grid">
+          <article class="scenario-card sc-morning reveal"><span class="sc-time">08:00</span><h3>Утро</h3><p>Дневной свет 6500 K помогает проснуться и настроиться на работу.</p><div class="sc-swatch" aria-hidden="true"></div></article>
+          <article class="scenario-card sc-evening reveal"><span class="sc-time">20:00</span><h3>Вечер</h3><p>Тёплые 2700 K — для книги, ужина и разговоров без резкого света.</p><div class="sc-swatch" aria-hidden="true"></div></article>
+          <article class="scenario-card sc-night reveal"><span class="sc-time">00:30</span><h3>Ночь</h3><p>Приглушённые 5% освещают путь, но не будят глаза.</p><div class="sc-swatch" aria-hidden="true"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-specs">
+      <div class="container qs-grid">
+        <div class="qs-quote reveal"><p class="eyebrow">Философия LUMEN</p><blockquote>Свет — это не про лампу.<br><em>Это про настроение.</em></blockquote><cite>LUMEN 01 · настольная лампа</cite></div>
+        <div class="qs-specs reveal" id="specs">
+          <p class="eyebrow">Характеристики</p>
+          <div class="qs-table">
+            <div><span>Температура</span><b>2700–6500 K</b></div>
+            <div><span>Сценарии</span><b>утро, вечер, ночь</b></div>
+            <div><span>Яркость</span><b>5–100%</b></div>
+            <div><span>Мощность</span><b>8 Вт, LED</b></div>
+            <div><span>Питание</span><b>USB-C</b></div>
+            <div><span>Корпус</span><b>алюминий, матовое стекло</b></div>
+            <div><span>Управление</span><b>сенсорная панель</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="buy" id="buy">
+      <div class="container buy-grid">
+        <div class="buy-media reveal"><div class="buy-frame"><img src="assets/hero.svg" alt="Настольная лампа LUMEN 01"></div><span class="buy-tag">3 сценария</span></div>
+        <div class="buy-copy reveal">
+          <p class="eyebrow">Включи вечер</p>
+          <h2>ВКЛЮЧИ<br><em>свой вечер.</em></h2>
+          <p>LUMEN 01 · 2700–6500 K · 3 сценария · USB-C. Спокойный дизайн, тёплый свет и никаких лишних деталей.</p>
+          <ul class="buy-list"><li>3 сценария: утро, вечер, ночь</li><li>Плавная регулировка 2700–6500 K</li><li>Яркость 5–100%, LED 8 Вт</li><li>Сенсорная панель и USB-C</li></ul>
+          <div class="buy-price"><b>9 900 ₽</b><span>демо-цена</span></div>
+          <button class="btn btn-primary btn-block buy-btn" type="button" data-add data-name="Настольная лампа LUMEN 01" data-variant="01" data-price="9900">Выбрать LUMEN 01 <span aria-hidden="true">→</span></button>
+          <p class="buy-note">Демо-концепт для портфолио · характеристики и цена вымышлены</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top"><a class="brand footer-brand" href="#top">LUMEN <em>01</em></a><p>Свет — это не про лампу. Это про настроение.</p><a href="mailto:hello@lumen.example">hello@lumen.example</a></div>
+    <div class="container footer-bottom"><span>© 2026 LUMEN 01 · демо-сайт</span><span>Портфолио MultiTool</span></div>
+  </footer>
+
+  <div class="drawer" data-drawer aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="cart-head"><b>Корзина</b><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть корзину">×</button></div>
+      <div class="cart-items" data-cart-items></div>
+      <div class="cart-foot"><div class="cart-total"><span>Итого</span><b data-cart-total>0 ₽</b></div><button class="btn btn-primary btn-block" type="button" data-checkout>Оформить демо-заказ</button><p class="cart-note">Демо-корзина портфолио: оплата и доставка не подключены.</p></div>
+    </aside>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

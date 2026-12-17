@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>09 — Такая флора</title>
+<link rel="stylesheet" href="shared.css">
+<style>canvas{background:#e8dec9}</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1920" height="1080"></canvas></div>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const c=document.getElementById('c'), ctx=c.getContext('2d');
+  const PAPER='#e8dec9', INK='#17251d', SAGE='#7f927f', GOLD='#bd9246', OLIVE='#6d7d59', CREAM='#f4ecd9';
+  function spaced(text,x,y,font,track,color,align='left',alpha=1){ ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; M.spacedText(ctx,text,x,y,track,align); ctx.restore(); }
+  const fibers=[]; { const R=M.rng(909); for(let i=0;i<760;i++) fibers.push([R()*1920,R()*1080,R()*2.2+.4,R()*.11+.025,R()<.3?'#fff7e8':'#5a4e3b', R()*6.28]); }
+  const dust=[]; { const R=M.rng(91); for(let i=0;i<46;i++) dust.push({x:R(),y:R(),r:1.2+R()*3.4,ph:R()*6.28,sp:.2+R()*.5,a:.18+R()*.45}); }
+  function leaf(x,y,ang,len,wid,p,color,sway=0,vein=true,alpha=1){
+    if(p<=0.001) return;
+    const e=M.ease.outBack(M.clamp(p));
+    ctx.save(); ctx.translate(x,y); ctx.rotate(ang+sway); ctx.scale(e,e); ctx.globalAlpha=alpha;
+    // soft drop shadow
+    ctx.save(); ctx.globalAlpha=.10*alpha; ctx.translate(8,10); ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(len*.3,-wid,len*.8,-wid*.72,len,0); ctx.bezierCurveTo(len*.8,wid*.72,len*.3,wid,0,0); ctx.closePath(); ctx.fillStyle='#20180e'; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(len*.3,-wid,len*.8,-wid*.72,len,0); ctx.bezierCurveTo(len*.8,wid*.72,len*.3,wid,0,0); ctx.closePath();
+    const g=ctx.createLinearGradient(0,-wid,len,wid*.6); g.addColorStop(0,color); g.addColorStop(.65,color); g.addColorStop(1,shade(color,-24)); ctx.fillStyle=g; ctx.fill();
+    ctx.strokeStyle=rgba(INK,.55); ctx.lineWidth=1.5; ctx.stroke();
+    if(vein){ ctx.beginPath(); ctx.moveTo(2,0); ctx.bezierCurveTo(len*.35,-wid*.08,len*.68,-wid*.04,len*.96,0); ctx.strokeStyle=rgba(CREAM,.6); ctx.lineWidth=1.7; ctx.stroke();
+      for(let k=1;k<=4;k++){ const t=k/5, bx=len*t, by=0; const off=wid*.5*(1-t*.35); ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+len*.10,-off); ctx.strokeStyle=rgba(CREAM,.28); ctx.lineWidth=1.1; ctx.stroke(); ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+len*.10,off); ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+  function widthFix(w,x){ return 0; }
+  function shade(h,amt){ const n=parseInt(h.slice(1),16); let r=(n>>16)&255,g=(n>>8)&255,b=n&255; r=Math.max(0,Math.min(255,r+amt)); g=Math.max(0,Math.min(255,g+amt)); b=Math.max(0,Math.min(255,b+amt)); return `rgb(${r},${g},${b})`; }
+  function rgba(h,a){ const n=parseInt(h.slice(1),16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; }
+  function titleLine(text,x,y,size,p){
+    ctx.save(); ctx.font=`400 ${size}px Prata`; ctx.textBaseline='alphabetic'; ctx.textAlign='left'; ctx.fillStyle=INK;
+    const e=M.ease.outExpo(M.clamp(p));
+    ctx.beginPath(); ctx.rect(x-14,y-size*1.02,720,size*1.22); ctx.clip();
+    ctx.fillText(text,x,y+(1-e)*size*1.05);
+    ctx.restore();
+  }
+  function render(t){
+    const tt=t>=8?0:t;
+    const rev=M.appear(tt,0,8,2.25,1.35,M.ease.outCubic);
+    // paper base
+    ctx.fillStyle=PAPER; ctx.fillRect(0,0,1920,1080);
+    let bg=ctx.createLinearGradient(0,0,1920,1080); bg.addColorStop(0,'rgba(255,249,233,.42)'); bg.addColorStop(.5,'rgba(255,249,233,0)'); bg.addColorStop(1,'rgba(93,74,47,.14)'); ctx.fillStyle=bg; ctx.fillRect(0,0,1920,1080);
+    // fibers/grain pre-roll
+    const R=M.rng(13);
+    for(const f of fibers){ ctx.globalAlpha=f[3]*(.55+.3*Math.sin(tt*.25+f[5])); ctx.fillStyle=f[4]; ctx.fillRect(f[0],f[1],f[2],f[2]*.55); }
+    ctx.globalAlpha=1;
+    // thin page frame lines
+    ctx.strokeStyle='rgba(23,37,29,.26)'; ctx.lineWidth=1.2; ctx.strokeRect(56,56,1808,968);
+    ctx.strokeStyle='rgba(23,37,29,.14)'; ctx.beginPath(); ctx.moveTo(690,86); ctx.lineTo(690,994); ctx.stroke();
+
+    // gold circle ring
+    const ringP=M.ease.inOutCubic(M.clamp(rev*1.5));
+    if(ringP>0.001){
+      ctx.save(); ctx.strokeStyle=GOLD; ctx.lineWidth=2.6; ctx.globalAlpha=.88;
+      ctx.beginPath(); ctx.arc(1205,530,276,-Math.PI*0.5,-Math.PI*0.5+Math.PI*2*ringP); ctx.stroke();
+      ctx.strokeStyle=rgba(GOLD,.42); ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(1205,530,264,-Math.PI*0.5,-Math.PI*0.5+Math.PI*2*ringP); ctx.stroke();
+      ctx.restore();
+    }
+    // huge soft gold moon/wash behind branch
+    if(rev>0.02){
+      ctx.save(); ctx.globalAlpha=.22*M.clamp(rev*1.4); let wg=ctx.createRadialGradient(1205,530,20,1205,530,380); wg.addColorStop(0,'rgba(189,146,70,.34)'); wg.addColorStop(.7,'rgba(189,146,70,.08)'); wg.addColorStop(1,'rgba(189,146,70,0)'); ctx.fillStyle=wg; ctx.fillRect(800,140,800,780); ctx.restore();
+    }
+
+    // branch stem (draw on using dash offset)
+    const stemP=M.ease.inOutCubic(M.clamp(rev*1.55));
+    if(stemP>0.001){
+      ctx.save();
+      ctx.strokeStyle=INK; ctx.lineWidth=7.5; ctx.lineCap='round';
+      ctx.setLineDash([2000,2000]); ctx.lineDashOffset=2000*(1-stemP);
+      ctx.beginPath(); ctx.moveTo(1188,900); ctx.bezierCurveTo(1310,736,1000,646,1112,500); ctx.bezierCurveTo(1208,372,1038,300,1124,190); ctx.stroke();
+      ctx.strokeStyle=rgba(GOLD,.55); ctx.lineWidth=1.4; ctx.setLineDash([7,10]); ctx.lineDashOffset=2000*(1-stemP); ctx.beginPath(); ctx.moveTo(1190,900); ctx.bezierCurveTo(1312,736,1002,646,1114,500); ctx.bezierCurveTo(1210,372,1040,300,1126,190); ctx.stroke();
+      ctx.restore();
+    }
+    // leaves (draw from bottom to top; progress staggered along branch)
+    const swayA=M.clamp(rev);
+    const leaves=[
+      {x:1226,y:770,a:-0.62,len:188,w:52,col:INK,delay:.20,sw:.02},
+      {x:1120,y:690,a:-2.40,len:172,w:46,col:SAGE,delay:.28,sw:.018},
+      {x:1178,y:614,a:-0.48,len:206,w:55,col:OLIVE,delay:.36,sw:.022},
+      {x:1078,y:552,a:-2.55,len:158,w:42,col:INK,delay:.44,sw:.018},
+      {x:1158,y:472,a:-0.52,len:176,w:47,col:SAGE,delay:.52,sw:.022},
+      {x:1068,y:390,a:-2.38,len:146,w:36,col:OLIVE,delay:.60,sw:.018},
+      {x:1118,y:304,a:-0.58,len:132,w:33,col:INK,delay:.68,sw:.022},
+    ];
+    for(const lf of leaves){
+      const p=M.clamp(rev*1.75-lf.delay);
+      const sway=Math.sin(tt*0.85+lf.x*.01)*lf.sw*swayA;
+      leaf(lf.x,lf.y,lf.a,lf.len,lf.w,p,lf.col,sway,true,1);
+    }
+    // top buds & gold berries
+    const budP=M.clamp(rev*1.8-.78);
+    if(budP>0.001){
+      const e=M.ease.outBack(M.clamp(budP));
+      const buds=[[1124,182,18],[1094,168,10],[1152,154,11],[1172,182,8],[1082,210,8]];
+      buds.forEach(([x,y,r],i)=>{
+        const br=r*e; if(br<=0.1) return;
+        ctx.save(); ctx.globalAlpha=M.clamp(budP*1.4);
+        let bg2=ctx.createRadialGradient(x-br*.3,y-br*.35,br*.08,x,y,br); bg2.addColorStop(0,'#f8e6b5'); bg2.addColorStop(.45,GOLD); bg2.addColorStop(1,'#6f5320');
+        ctx.fillStyle=bg2; ctx.beginPath(); ctx.arc(x,y,br,0,Math.PI*2); ctx.fill();
+        ctx.restore();
+      });
+    }
+    // floating golden pollen
+    if(rev>0.01){
+      ctx.save(); ctx.globalCompositeOperation='lighter';
+      for(const d of dust){
+        const x=d.x*1920+Math.sin(tt*.35+d.ph)*24, y=((d.y-tt*.025*d.sp)%1+1)%1*1080+Math.cos(tt*.3+d.ph)*12;
+        const al=d.a*M.clamp(rev*1.5)*(.55+.45*Math.sin(tt*1.2+d.ph));
+        let dg=ctx.createRadialGradient(x,y,0,x,y,d.r*5); dg.addColorStop(0,`rgba(232,198,116,${al})`); dg.addColorStop(1,'rgba(232,198,116,0)'); ctx.fillStyle=dg; ctx.beginPath(); ctx.arc(x,y,d.r*5,0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // header/meta
+    const metaA=M.clamp(M.appear(tt,0,8,1.1,.85));
+    ctx.globalAlpha=metaA*.9;
+    spaced('BOTANICA  /  ТИХАЯ ФЛОРА',100,104,'700 18px Commissioner',4.2,INK);
+    spaced('STUDY 09  —  2026',1820,104,'700 18px Commissioner',4.2,INK,'right');
+    ctx.fillStyle=rgba(INK,.35); ctx.fillRect(100,128,1720,1);
+    ctx.save(); ctx.translate(1842,560); ctx.rotate(Math.PI/2); spaced('HERBARIUM  ·  SILENT GROWTH',0,0,'600 15px Commissioner',4.5,rgba(INK,.5),'left'); ctx.restore();
+    ctx.globalAlpha=1;
+
+    // left editorial block
+    const tp=M.appear(tt,0.35,8,1.2,1.1,M.ease.outCubic);
+    if(tp>0.001){
+      ctx.save(); ctx.globalAlpha=tp;
+      ctx.fillStyle=GOLD; ctx.fillRect(112,420,72,4);
+      spaced('БОТАНИЧЕСКИЙ ЭТЮД  /  09',202,428,'700 17px Commissioner',3.8,INK);
+      ctx.restore();
+      const p1=M.clamp(tp*1.35); const p2=M.clamp(tp*1.35-.16);
+      titleLine('ТИХАЯ',112,626,168,p1);
+      titleLine('ФЛОРА',112,792,168,p2);
+      ctx.save(); ctx.globalAlpha=M.clamp(tp*1.2-.15);
+      ctx.font='italic 400 34px LiterataItalic'; ctx.fillStyle=INK; ctx.fillText('то, что растёт медленно',112,856);
+      ctx.font='500 18px Commissioner'; ctx.fillStyle=rgba(INK,.78);
+      ['Ветка, свет и немного золота.','Этюд о движении, которое','замечаешь только через паузу.'].forEach((ln,i)=>ctx.fillText(ln,114,900+i*28));
+      ctx.restore();
+    }
+    const fa=M.clamp(M.appear(tt,0,8,1.15,.9));
+    ctx.globalAlpha=fa*.85; spaced('BOTANICAL INK  —  STUDY 09 / 10',100,1004,'600 16px Commissioner',3.7,INK); spaced('MULTITOOL  ·  2026',1820,1004,'600 16px Commissioner',3.7,INK,'right'); ctx.globalAlpha=1;
+    // vignette/warm corner
+    ctx.save(); let vg=ctx.createRadialGradient(960,540,430,960,540,1180); vg.addColorStop(0,'rgba(60,42,22,0)'); vg.addColorStop(1,'rgba(60,42,22,.2)'); ctx.fillStyle=vg; ctx.fillRect(0,0,1920,1080); ctx.restore();
+  }
+  window.initScene(render,{duration:8,fonts:['400 168px Prata','italic 400 34px LiterataItalic','700 18px Commissioner','500 18px Commissioner','600 16px Commissioner']});
+})();
+</script>
+</body>
+</html>

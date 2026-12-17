@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELOURS 13 — парфюмерная вода, которую помнят</title>
+  <meta name="description" content="VELOURS 13 — тёплая вечерняя парфюмерная вода 50 мл: бергамот, шафран, ирис, кожа, амбра и ваниль. Демо-сайт для портфолио.">
+  <meta name="theme-color" content="#130e10">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <nav class="desk-nav" aria-label="Основная навигация">
+        <a href="#pyramid">Пирамида</a>
+        <a href="#character">Характер</a>
+        <a href="#ritual">Ритуал</a>
+      </nav>
+      <a class="brand" href="#top" aria-label="VELOURS 13 — наверх">VELOURS <span>13</span></a>
+      <div class="header-right">
+        <a class="header-buy" href="#buy">Купить · 8 900 ₽</a>
+        <button class="bag-btn" type="button" data-open-drawer aria-label="Открыть корзину">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню">
+          <span class="menu-lines" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu>
+    <div class="mobile-menu-inner">
+      <p class="eyebrow">VELOURS 13 · Eau de parfum</p>
+      <nav aria-label="Мобильная навигация">
+        <a href="#pyramid"><span>01</span> Пирамида</a>
+        <a href="#character"><span>02</span> Характер</a>
+        <a href="#ritual"><span>03</span> Ритуал</a>
+        <a href="#buy"><span>04</span> Купить</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p>50 мл · 20% концентрации · унисекс</p>
+        <a href="mailto:hello@velours.example">hello@velours.example</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero.webp" alt="">
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">Парфюмерная вода · 50 мл</p>
+        <h1 class="hero-title">Аромат,<br><em>который</em><br>помнят.</h1>
+        <p class="hero-lead">Тёплый, чувственный и узнаваемый. VELOURS 13 звучит дорого в первый вдох и остаётся с вами до утра.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#buy">Выбрать аромат <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#pyramid">Пирамида нот</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>Концентрация</dt><dd>20%</dd></div>
+          <div><dt>Стойкость</dt><dd>до 12 ч</dd></div>
+          <div><dt>Объём</dt><dd>50 мл</dd></div>
+        </dl>
+      </div>
+      <p class="hero-side-note">Eau de parfum · unisex · 2026</p>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>БЕРГАМОТ</span><i>✦</i><span>ШАФРАН</span><i>✦</i><span>ИРИС</span><i>✦</i><span>КОЖА</span><i>✦</i><span>АМБРА</span><i>✦</i><span>ВАНИЛЬ</span><i>✦</i>
+        <span>БЕРГАМОТ</span><i>✦</i><span>ШАФРАН</span><i>✦</i><span>ИРИС</span><i>✦</i><span>КОЖА</span><i>✦</i><span>АМБРА</span><i>✦</i><span>ВАНИЛЬ</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section pyramid" id="pyramid">
+      <div class="container pyramid-grid">
+        <div class="pyramid-intro reveal">
+          <p class="eyebrow">Пирамида аромата</p>
+          <h2 class="section-title">Три ноты.<br><em>Один след.</em></h2>
+          <p class="section-lead">От свежего пряного старта к тёплой коже и амбровому шлейфу. Нажмите на ступень, чтобы раскрыть характер.</p>
+          <div class="note-tabs" role="tablist" aria-label="Ступени пирамиды">
+            <button class="note-tab is-active" type="button" role="tab" aria-selected="true" data-note="top"><span>01</span> Верх</button>
+            <button class="note-tab" type="button" role="tab" aria-selected="false" data-note="heart"><span>02</span> Сердце</button>
+            <button class="note-tab" type="button" role="tab" aria-selected="false" data-note="base"><span>03</span> База</button>
+          </div>
+        </div>
+        <div class="pyramid-stage reveal">
+          <div class="pyramid-media">
+            <img src="assets/portrait.webp" alt="Флакон и детали парфюма VELOURS 13">
+            <span class="stage-number" data-note-number>01</span>
+          </div>
+          <div class="pyramid-card" aria-live="polite">
+            <p class="eyebrow" data-note-stage>Верхние ноты</p>
+            <h3 class="pyramid-title" data-note-title>Бергамот<br>и шафран</h3>
+            <p class="pyramid-text" data-note-text>Свежий цитрусовый всполох и пряная теплота шафрана. Первые минуты — самые яркие.</p>
+            <ul class="pyramid-list" data-note-list>
+              <li><span>Свежесть</span><i style="--v:78%"></i></li>
+              <li><span>Пряность</span><i style="--v:64%"></i></li>
+              <li><span>Тепло</span><i style="--v:38%"></i></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section character" id="character">
+      <div class="container character-grid">
+        <div class="character-media reveal">
+          <img src="assets/wide.webp" alt="Атмосфера тёплого вечера с ароматом VELOURS 13">
+          <div class="character-badge"><span>12</span><small>часов<br>шлейфа</small></div>
+        </div>
+        <div class="character-copy reveal">
+          <p class="eyebrow">Характер</p>
+          <h2 class="section-title">Вечерний.<br><em>Но не только.</em></h2>
+          <p class="section-lead">VELOURS 13 не кричит. Он остаётся тонким следом на шарфе, узнаваемым почерком и ощущением, что образ собран до деталей.</p>
+          <div class="character-rows">
+            <div><b>20%</b><span>концентрация eau de parfum — стойкая формула</span></div>
+            <div><b>12 ч</b><span>средний шлейф в течение дня и вечера</span></div>
+            <div><b>50 мл</b><span>формат, который удобно носить с собой</span></div>
+          </div>
+          <p class="character-line">«Это не просто духи. Это последняя деталь образа».</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ritual" id="ritual">
+      <div class="container">
+        <div class="ritual-head reveal">
+          <p class="eyebrow">Ритуал</p>
+          <h2 class="section-title">Как носить <em>VELOURS 13.</em></h2>
+        </div>
+        <div class="ritual-grid">
+          <article class="ritual-card reveal">
+            <span class="ritual-n">01</span>
+            <h3>На тёплую кожу</h3>
+            <p>Нанесите на запястья, шею и внутреннюю сторону локтя — там аромат раскрывается мягче и дольше держится.</p>
+          </article>
+          <article class="ritual-card reveal">
+            <span class="ritual-n">02</span>
+            <h3>Дайте 30 секунд</h3>
+            <p>Не растирайте запястья. Пусть бергамот и шафран уступят место ирису и коже — так пирамида звучит ровнее.</p>
+          </article>
+          <article class="ritual-card reveal">
+            <span class="ritual-n">03</span>
+            <h3>Оставьте след</h3>
+            <p>Одно облако на шарф или волосы — и тёплый амброво-ванильный шлейф будет оставаться с вами весь вечер.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section buy" id="buy">
+      <div class="container buy-grid">
+        <div class="buy-media reveal">
+          <img src="assets/detail.webp" alt="VELOURS 13, деталь флакона">
+          <p class="buy-caption">Eau de parfum · 50 ml</p>
+        </div>
+        <div class="buy-copy reveal">
+          <p class="eyebrow">Ваш аромат</p>
+          <h2 class="section-title">Найди <em>свой след.</em></h2>
+          <p class="section-lead">Парфюмерная вода VELOURS 13, 50 мл. Концентрация 20%. Унисекс. Стойкость до 12 часов.</p>
+          <ul class="buy-list">
+            <li><span>01</span> Бергамот, шафран</li>
+            <li><span>02</span> Ирис, кожа</li>
+            <li><span>03</span> Амбра, ваниль</li>
+          </ul>
+          <div class="buy-price-row">
+            <div><small>Цена</small><b>8 900 ₽</b></div>
+            <span class="buy-demo">Демо-цена</span>
+          </div>
+          <button class="btn btn-primary btn-block buy-btn" type="button" data-add data-name="VELOURS 13, парфюмерная вода" data-variant="50 мл" data-price="8900">Добавить в корзину <span aria-hidden="true">→</span></button>
+          <p class="buy-note">Демо-концепт для портфолио. Состав, стойкость и цена вымышлены.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#top">VELOURS <span>13</span></a>
+        <p>Тёплый аромат, который остаётся в памяти.</p>
+      </div>
+      <div><p class="eyebrow">Навигация</p><a href="#pyramid">Пирамида</a><a href="#character">Характер</a><a href="#ritual">Ритуал</a></div>
+      <div><p class="eyebrow">Связь</p><a href="mailto:hello@velours.example">hello@velours.example</a><span>Санкт-Петербург · демо</span></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 VELOURS 13 · демо-сайт</span><span>Дизайн и сборка: портфолио MultiTool</span></div>
+  </footer>
+
+  <div class="drawer" data-drawer aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="cart-head"><b>Ваша корзина</b><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть корзину">×</button></div>
+      <div class="cart-items" data-cart-items></div>
+      <div class="cart-foot">
+        <div class="cart-total"><span>Итого</span><b data-cart-total>0 ₽</b></div>
+        <button class="btn btn-primary btn-block" type="button" data-checkout>Оформить демо-заказ</button>
+        <p class="cart-note">Демо-корзина портфолио: оплата и доставка не подключены.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

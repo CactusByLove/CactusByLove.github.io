@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>01 — Chrome Bloom</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+#gl{image-rendering:auto}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="960" height="540"></canvas>
+  <canvas id="ui" width="1920" height="1080"></canvas>
+</div>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const glc = document.getElementById('gl');
+  const ui = document.getElementById('ui');
+  const ctx = ui.getContext('2d');
+  const gl = glc.getContext('webgl', {antialias:false, preserveDrawingBuffer:true, alpha:false});
+  if (!gl) { document.body.innerHTML = '<h1 style="color:white">WebGL unavailable</h1>'; return; }
+  const VS = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+  const FS = `precision highp float;
+  uniform float u_time, u_reveal; uniform vec2 u_res;
+  mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
+  float sdTorus(vec3 p, vec2 t){ vec2 q=vec2(length(p.xz)-t.x, p.y); return length(q)-t.y; }
+  float map(vec3 p){
+    vec3 q=p;
+    q.xz*=rot(u_time*0.55);
+    q.yz*=rot(0.62 + 0.16*sin(u_time*0.75));
+    q.xy*=rot(0.22*sin(u_time*0.9));
+    float tor=sdTorus(q, vec2(0.64,0.245));
+    vec3 sp=p-vec3(0.98+0.05*sin(u_time*1.15), 0.33+0.12*sin(u_time*0.85+1.0), 0.26);
+    float sph=length(sp)-0.165;
+    vec3 sp2=p-vec3(-0.99, -0.34+0.09*sin(u_time*0.95+2.0), 0.42);
+    float sph2=length(sp2)-0.105;
+    return min(tor,min(sph,sph2));
+  }
+  vec3 calcNormal(vec3 p){ vec2 e=vec2(0.0012,0.); return normalize(vec3(map(p+e.xyy)-map(p-e.xyy), map(p+e.yxy)-map(p-e.yxy), map(p+e.yyx)-map(p-e.yyx))); }
+  vec3 env(vec3 d){
+    d=normalize(d);
+    float y=d.y;
+    vec3 base=mix(vec3(0.008,0.012,0.026), vec3(0.085,0.14,0.26), smoothstep(-0.75,0.85,y));
+    float s1=smoothstep(0.26,0.0,abs(y-0.46))*smoothstep(0.62,0.08,abs(d.x-0.32-0.28*d.z));
+    float s2=smoothstep(0.16,0.0,abs(d.x+0.6))*smoothstep(0.58,0.1,abs(y-0.08));
+    float s3=smoothstep(0.12,0.0,abs(d.x-0.78))*smoothstep(0.55,0.0,abs(y+0.04))*smoothstep(0.1,-0.3,d.z);
+    float band=smoothstep(0.035,0.0,abs(y-0.62+0.12*d.x))*smoothstep(-0.3,-0.8,d.z);
+    vec3 col=base;
+    col+=vec3(1.0,0.97,0.93)*s1*3.0;
+    col+=vec3(0.32,0.62,1.0)*s2*2.0;
+    col+=vec3(1.0,0.55,0.36)*s3*1.3;
+    col+=vec3(0.8,0.9,1.0)*band*1.1;
+    col+=vec3(0.10,0.18,0.38)*pow(max(0.,1.0-abs(y)),6.0);
+    return col;
+  }
+  void main(){
+    vec2 uv=(gl_FragCoord.xy/u_res-0.5)*vec2(u_res.x/u_res.y,1.0);
+    vec2 p=uv;
+    vec3 bg=mix(vec3(0.012,0.014,0.022), vec3(0.026,0.04,0.072), smoothstep(0.85,0.0,length(p*vec2(0.82,1.15))));
+    bg+=vec3(0.045,0.085,0.16)*smoothstep(0.62,0.0,length(p-vec2(-0.12,0.02)))*0.55;
+    vec3 ro=vec3(0.0,0.02,mix(4.9,3.35,u_reveal));
+    vec3 rd=normalize(vec3(uv*vec2(1.9,1.68),-1.6));
+    float tt=0.0, hit=0.0;
+    for(int i=0;i<64;i++){
+      vec3 q=ro+rd*tt; float d=map(q);
+      if(d<0.0012){ hit=1.0; break; }
+      tt+=d*0.88;
+      if(tt>7.0) break;
+    }
+    vec3 col=bg;
+    if(hit>0.5){
+      vec3 q=ro+rd*tt; vec3 n=calcNormal(q); vec3 r=reflect(rd,n);
+      vec3 e=env(r);
+      float fres=pow(1.0-max(dot(n,-rd),0.0),3.0);
+      vec3 irid=0.5+0.5*cos(6.2831*(fres*1.3+vec3(0.0,0.33,0.67)));
+      vec3 chrome=e+irid*0.14+vec3(0.32,0.58,1.0)*fres*0.32;
+      chrome=chrome/(1.0+chrome*0.28);
+      col=chrome;
+    }
+    float alpha=clamp(u_reveal,0.0,1.0);
+    col*=0.82+0.18*alpha;
+    col=pow(max(col,0.0),vec3(0.96));
+    gl_FragColor=vec4(col,1.0);
+  }`;
+  function sh(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; }
+  const prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(prog); gl.useProgram(prog);
+  const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uT=gl.getUniformLocation(prog,'u_time'), uR=gl.getUniformLocation(prog,'u_reveal'), uRes=gl.getUniformLocation(prog,'u_res');
+  gl.viewport(0,0,glc.width,glc.height); gl.uniform2f(uRes,glc.width,glc.height); gl.clearColor(0,0,0,1);
+
+  // offscreen for chrome lettering
+  const tc=document.createElement('canvas'); tc.width=1920; tc.height=280; const tx=tc.getContext('2d');
+  const word='CHROME', size=198, tracking=8;
+  tx.font=`800 ${size}px Unbounded`;
+  const widths=[...word].map(ch=>tx.measureText(ch).width);
+  const total=widths.reduce((a,b)=>a+b,0)+tracking*(word.length-1);
+
+  function chromeWord(t, rev, glint, alpha){
+    tx.clearRect(0,0,1920,280);
+    const grad=tx.createLinearGradient(0,44,0,236);
+    grad.addColorStop(0,'#ffffff'); grad.addColorStop(.22,'#dfe7f1'); grad.addColorStop(.46,'#8f9bab'); grad.addColorStop(.56,'#6d798b'); grad.addColorStop(.66,'#f7faff'); grad.addColorStop(.84,'#c4cedc'); grad.addColorStop(1,'#6f7a88');
+    tx.font=`800 ${size}px Unbounded`; tx.textBaseline='alphabetic'; tx.textAlign='left';
+    let x=(1920-total)/2 - 8;
+    for(let i=0;i<word.length;i++){
+      const p=M.clamp(rev*1.55 - i*0.055);
+      const ep=M.ease.outExpo(p);
+      const off=(1-ep)*210;
+      tx.save(); tx.beginPath(); tx.rect(x-14, 20, widths[i]+28, 252); tx.clip();
+      tx.fillStyle=grad; tx.fillText(word[i], x, 214+off);
+      tx.restore();
+      x+=widths[i]+tracking;
+    }
+    if(glint>0 && glint<1){
+      tx.globalCompositeOperation='source-atop';
+      const gx=M.lerp(-300, 2220, glint);
+      const sg=tx.createLinearGradient(gx-180,0,gx+180,0);
+      sg.addColorStop(0,'rgba(255,255,255,0)'); sg.addColorStop(.45,'rgba(255,255,255,.0)'); sg.addColorStop(.5,'rgba(255,255,255,.55)'); sg.addColorStop(.55,'rgba(255,255,255,0)'); sg.addColorStop(1,'rgba(255,255,255,0)');
+      tx.fillStyle=sg; tx.fillRect(0,0,1920,280);
+      tx.globalCompositeOperation='source-over';
+    }
+    ctx.globalAlpha=alpha; ctx.drawImage(tc,0,690); ctx.globalAlpha=1;
+  }
+  function label(text,x,y,font,tracking,color,align='left'){
+    ctx.font=font; ctx.fillStyle=color; M.spacedText(ctx,text,x,y,tracking,align);
+  }
+  function render(t){
+    const tt=t>=8?0:t;
+    const rev=M.appear(tt,0,8,2.2,1.35,M.ease.outCubic);
+    gl.uniform1f(uT,tt); gl.uniform1f(uR,rev); gl.drawArrays(gl.TRIANGLES,0,3);
+    ctx.clearRect(0,0,1920,1080);
+    // atmosphere: soft halo + thin horizon
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    let g=ctx.createRadialGradient(960,390,40,960,390,540);
+    g.addColorStop(0,`rgba(96,140,225,${.12*rev})`); g.addColorStop(.55,`rgba(50,80,150,${.06*rev})`); g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,1920,1080);
+    // light streak behind the sculpture
+    ctx.save(); ctx.translate(960,390); ctx.rotate(-0.18);
+    let lg=ctx.createLinearGradient(-620,0,620,0); lg.addColorStop(0,'rgba(140,185,255,0)'); lg.addColorStop(.5,`rgba(185,215,255,${.20*rev})`); lg.addColorStop(1,'rgba(140,185,255,0)');
+    ctx.fillStyle=lg; ctx.fillRect(-620,-2.5,1240,5);
+    ctx.restore(); ctx.restore();
+    // soft elliptical reflection shadow under sculpture
+    ctx.save(); let sh=ctx.createRadialGradient(960,590,10,960,590,360); sh.addColorStop(0,`rgba(0,0,0,${.55*rev})`); sh.addColorStop(1,'rgba(0,0,0,0)'); ctx.scale(1,0.18); ctx.fillStyle=sh; ctx.beginPath(); ctx.arc(960,590/0.18,360,0,Math.PI*2); ctx.fill(); ctx.restore();
+
+    // top and footer microtype
+    const metaA=M.clamp(M.appear(tt,0,8,1.2,0.9));
+    ctx.globalAlpha=metaA*.8;
+    label('MOTION STUDY  /  01',92,76,'600 19px Commissioner',4.5,'#dbe1ea');
+    label('SCULPTURAL TYPE  —  2026',1828,76,'600 18px Commissioner',4,'#dbe1ea','right');
+    ctx.fillStyle='rgba(210,220,235,.24)'; ctx.fillRect(92,99,1736,1);
+    label('LIQUID METAL  /  CHROME BLOOM',92,1032,'500 17px Commissioner',4,'#b7c0cf');
+    label('LOOP 08″  ·  1080P  ·  30 FPS',1828,1032,'500 17px Commissioner',4,'#b7c0cf','right');
+    ctx.globalAlpha=1;
+
+    // wordmark reveal
+    const revWord=M.appear(tt,0,8,2.3,1.25,M.ease.outCubic);
+    const glintA=M.anim(tt,3.05,4.55,M.ease.inOutSine);
+    const glint=M.inv(tt,3.05,4.55)*.5 + M.inv(tt,5.55,6.25)*.5;
+    chromeWord(tt,revWord, glint>0?glint:0, M.clamp(revWord*1.2));
+    // BLOOM subline
+    const subA=M.appear(tt,0.95,8,1.0,1.1,M.ease.outCubic);
+    ctx.globalAlpha=subA;
+    label('B L O O M',960,954,'600 24px Commissioner',16,'#d4dbe8','center');
+    ctx.fillStyle='rgba(196,207,224,.50)';
+    ctx.fillRect(430,945,370*subA,1.2); ctx.fillRect(1120,945,370*subA,1.2);
+    ctx.globalAlpha=1;
+    // fine star sparkles around sculpture at fixed seeded positions
+    const R=M.rng(7); const sp=M.clamp(rev);
+    for(let i=0;i<34;i++){
+      const a=R()*Math.PI*2, rad=220+R()*420, x=960+Math.cos(a)*rad, y=390+Math.sin(a)*rad*0.8, s=(1+R()*2)*sp, ph=R()*6.28;
+      const al=(.25+.55*(.5+.5*Math.sin(tt*1.6+ph)))*sp;
+      ctx.fillStyle=`rgba(205,225,255,${al})`; ctx.fillRect(x-s/2,y-s/2,s,s);
+    }
+  }
+  window.initScene(render,{duration:8,fonts:['800 100px Unbounded','600 20px Commissioner','500 20px Commissioner']});
+})();
+</script>
+</body>
+</html>

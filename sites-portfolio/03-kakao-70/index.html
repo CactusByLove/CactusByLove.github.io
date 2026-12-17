@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КАКАО 70% — ремесленный тёмный шоколад с фисташкой и малиной</title>
+  <meta name="description" content="КАКАО 70% — ремесленный тёмный шоколад с целой фисташкой и кусочками малины. 70% какао, без пальмового масла. Демо-сайт для портфолио.">
+  <meta name="theme-color" content="#c42852">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="nav-shell">
+      <a class="brand" href="#top">КАКАО <span>70%</span></a>
+      <nav class="desk-nav" aria-label="Основная навигация">
+        <a href="#taste">Вкус</a>
+        <a href="#craft">Производство</a>
+        <a href="#pairing">К кофе</a>
+        <a href="#buy">Купить</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="bag-btn" type="button" data-open-drawer aria-label="Открыть корзину"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cart-count" data-cart-count>0</b></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню"><span class="menu-lines" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu>
+    <div class="container">
+      <nav aria-label="Мобильная навигация">
+        <a href="#taste"><span>01</span> Вкус</a>
+        <a href="#craft"><span>02</span> Производство</a>
+        <a href="#pairing"><span>03</span> К кофе</a>
+        <a href="#buy"><span>04</span> Купить</a>
+      </nav>
+      <p>Ремесленный шоколад · 100 г · без пальмового масла</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="sticker sticker-top">ремесленный шоколад</span>
+          <h1>Горький.<br><em>Настоящий.</em></h1>
+          <p class="hero-lead">70% какао, целая фисташка и кусочки малины. Без пальмового масла и лишнего сахара. Плитка, которая хрустит, тает и не стыдится своей горечи.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#buy">Выбрать плитку <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#taste">Разобрать вкус</a>
+          </div>
+          <ul class="hero-facts"><li><b>70%</b><span>какао</span></li><li><b>100 г</b><span>плитка</span></li><li><b>0%</b><span>пальмового масла</span></li></ul>
+        </div>
+        <div class="hero-art">
+          <div class="hero-blob"><img src="assets/hero.webp" alt="Плитка шоколада КАКАО 70% с фисташкой и малиной"></div>
+          <div class="stamp"><span>70</span><small>% какао</small></div>
+          <div class="hero-doodle" aria-hidden="true">хруст · горечь · малина</div>
+        </div>
+      </div>
+      <div class="hero-wave" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 48C160 82 280 8 480 38s320 62 480 22 280-66 480-18v48H0Z" fill="#c42852"/></svg></div>
+    </section>
+
+    <div class="marquee marquee-berry" aria-hidden="true"><div class="marquee-track"><span>КАКАО-МАСЛО</span><i>●</i><span>ФИСТАШКА</span><i>●</i><span>МАЛИНА</span><i>●</i><span>БЕЗ ПАЛЬМОВОГО МАСЛА</span><i>●</i><span>КАКАО-МАСЛО</span><i>●</i><span>ФИСТАШКА</span><i>●</i><span>МАЛИНА</span><i>●</i><span>БЕЗ ПАЛЬМОВОГО МАСЛА</span><i>●</i></div></div>
+
+    <section class="section taste" id="taste">
+      <div class="container taste-grid">
+        <div class="taste-copy reveal">
+          <p class="eyebrow">Состав и вкус</p>
+          <h2>Вкус<br><em>в деталях.</em></h2>
+          <p>Нажмите на ингредиент — расскажем, что он делает с характером плитки.</p>
+          <div class="taste-tabs" role="tablist" aria-label="Ингредиенты">
+            <button class="taste-tab is-active" type="button" role="tab" aria-selected="true" data-taste="cocoa"><span>01</span><b>Какао-бобы</b><i>70%</i></button>
+            <button class="taste-tab" type="button" role="tab" aria-selected="false" data-taste="pistachio"><span>02</span><b>Фисташка</b><i>целая</i></button>
+            <button class="taste-tab" type="button" role="tab" aria-selected="false" data-taste="raspberry"><span>03</span><b>Малина</b><i>кусочки</i></button>
+            <button class="taste-tab" type="button" role="tab" aria-selected="false" data-taste="butter"><span>04</span><b>Какао-масло</b><i>да</i></button>
+          </div>
+        </div>
+        <div class="taste-card reveal">
+          <div class="taste-media"><img src="assets/square.webp" alt="Шоколад КАКАО 70% крупным планом"><span data-taste-num>01</span></div>
+          <div class="taste-info" aria-live="polite">
+            <p class="eyebrow" data-taste-kicker>Основа</p>
+            <h3 data-taste-title>Какао-бобы</h3>
+            <p data-taste-text>Насыщенный тёмный шоколад с благородной горечью. Именно 70% какао дают тот самый взрослый, смелый вкус.</p>
+            <div class="intensity"><div><span>Насыщенность</span><b data-taste-val>92%</b></div><div class="intensity-track"><i data-taste-bar style="--w:92%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section craft" id="craft">
+      <div class="container craft-head reveal">
+        <p class="eyebrow">Производство</p>
+        <h2>Варится <em>небольшими партиями.</em></h2>
+        <p>Поэтому вкус получается ярче и честнее. Какао-масло, какао, фисташка и малина — ничего лишнего.</p>
+      </div>
+      <div class="container craft-grid">
+        <article class="craft-photo reveal"><img src="assets/wide.webp" alt="Плитка шоколада КАКАО 70% на кремовом фоне"><span>ручная работа</span></article>
+        <article class="craft-card craft-a reveal"><span class="craft-n">01</span><h3>Отбираем какао</h3><p>Для плитки используем какао 70% — насыщенную основу без лишних добавок.</p></article>
+        <article class="craft-card craft-b reveal"><span class="craft-n">02</span><h3>Добавляем фисташку и малину</h3><p>Целая фисташка даёт хруст и солёную нотку, малина — яркую кислинку.</p></article>
+        <article class="craft-card craft-c reveal"><span class="craft-n">03</span><h3>Не жалеем времени</h3><p>Какао-масло вместо пальмового, ручная работа и плитка 100 г к вашему кофе.</p></article>
+      </div>
+    </section>
+
+    <section class="section pairing" id="pairing">
+      <div class="container pairing-grid">
+        <div class="pairing-copy reveal">
+          <p class="eyebrow">К кофе и не только</p>
+          <h2>Шоколад, который<br><em>не хочется делить.</em></h2>
+          <p>Горький какао, хрустящая фисташка и малина складываются в баланс, который пробуждает. Особенно хорошо — с эспрессо.</p>
+        </div>
+        <div class="pairing-list reveal">
+          <div class="pair-row"><span>01</span><h3>Эспрессо</h3><p>Классика: горечь какао и плотный кофе усиливают друг друга.</p></div>
+          <div class="pair-row"><span>02</span><h3>Красное вино</h3><p>Ягодная кислинка малины подхватывает фруктовые ноты.</p></div>
+          <div class="pair-row"><span>03</span><h3>Просто так</h3><p>Отломите кусочек — и почувствуйте, как хрустит фисташка.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section buy" id="buy">
+      <div class="container buy-grid">
+        <div class="buy-visual reveal">
+          <div class="buy-frame"><img src="assets/portrait.webp" alt="Упаковка шоколада КАКАО 70%"></div>
+          <span class="buy-sticker">100 г · ручная работа</span>
+        </div>
+        <div class="buy-copy reveal">
+          <p class="eyebrow">Попробуй</p>
+          <h2>Отломи.<br><em>Попробуй.</em></h2>
+          <p class="buy-lead">Ремесленный шоколад КАКАО · 70% какао · фисташка и малина.</p>
+          <div class="bundle" role="group" aria-label="Выберите набор">
+            <button class="bundle-btn is-active" type="button" data-bundle="1" data-price="490" data-name="КАКАО 70%, 1 плитка"><b>1 плитка</b><span>100 г</span><strong>490 ₽</strong></button>
+            <button class="bundle-btn" type="button" data-bundle="3" data-price="1390" data-name="КАКАО 70%, набор из 3 плиток"><b>3 плитки</b><span>выгоднее</span><strong>1 390 ₽</strong></button>
+            <button class="bundle-btn" type="button" data-bundle="6" data-price="2590" data-name="КАКАО 70%, набор из 6 плиток"><b>6 плиток</b><span>для своих</span><strong>2 590 ₽</strong></button>
+          </div>
+          <div class="buy-row">
+            <button class="btn btn-primary buy-add" type="button" data-add data-name="КАКАО 70%, 1 плитка" data-variant="1 плитка" data-price="490">Добавить в корзину <span aria-hidden="true">→</span></button>
+            <p><b data-buy-price>490 ₽</b><span>демо-цена</span></p>
+          </div>
+          <p class="buy-note">Демо-концепт для портфолио · состав, производство и цены вымышлены</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top"><a class="brand footer-brand" href="#top">КАКАО <span>70%</span></a><p>Горький шоколад с характером. Ручная работа, малые партии.</p><a href="mailto:hello@kakao.example">hello@kakao.example</a></div>
+    <div class="container footer-bottom"><span>© 2026 КАКАО 70% · демо-сайт</span><span>Портфолио MultiTool</span></div>
+  </footer>
+
+  <div class="drawer" data-drawer aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="cart-head"><b>Корзина</b><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть корзину">×</button></div>
+      <div class="cart-items" data-cart-items></div>
+      <div class="cart-foot"><div class="cart-total"><span>Итого</span><b data-cart-total>0 ₽</b></div><button class="btn btn-primary btn-block" type="button" data-checkout>Оформить демо-заказ</button><p class="cart-note">Демо-корзина портфолио: оплата и доставка не подключены.</p></div>
+    </aside>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

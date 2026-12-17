@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>03 — Aurora Veil</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+#gl{filter:saturate(1.05)}
+.glass{
+  position:absolute;left:50%;top:50%;width:830px;height:388px;margin:-194px 0 0 -415px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:36px;background:rgba(12,14,34,.28);
+  border:1px solid rgba(255,255,255,.34);
+  box-shadow:0 40px 120px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.08);
+  will-change:transform,opacity
+}
+.glass:before{
+  content:"";position:absolute;inset:0;border-radius:36px;pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.26),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.10));
+  mix-blend-mode:screen
+}
+.glass .mini{font:700 17px Commissioner;letter-spacing:.34em;color:rgba(235,244,255,.82);margin-bottom:18px;text-transform:uppercase}
+.glass h1{margin:0;font:800 152px/0.95 Unbounded;letter-spacing:.07em;color:#fff;text-shadow:0 0 42px rgba(130,200,255,.28);padding-left:.07em}
+.glass .sub{margin-top:22px;font:600 21px Commissioner;letter-spacing:.38em;color:rgba(226,242,255,.88);text-transform:uppercase;padding-left:.38em}
+.tp{position:absolute;top:64px;left:92px;right:92px;display:flex;justify-content:space-between;font:600 18px Commissioner;letter-spacing:.24em;color:rgba(235,244,255,.84);text-transform:uppercase}
+.bt{position:absolute;bottom:58px;left:92px;right:92px;display:flex;justify-content:space-between;font:500 16px Commissioner;letter-spacing:.24em;color:rgba(223,236,255,.72);text-transform:uppercase}
+.rule{position:absolute;left:92px;right:92px;height:1px;background:rgba(230,242,255,.22)}
+.rule.t{top:106px}.rule.b{bottom:98px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="960" height="540"></canvas>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+  <div class="layer">
+    <div class="rule t" id="rt"></div>
+    <div class="tp" id="tp"><span>Aurora Veil / 03</span><span>Light in motion — 2026</span></div>
+    <div class="glass" id="glass">
+      <div class="mini">Aurora Study · 03</div>
+      <h1>ПОТОК</h1>
+      <div class="sub">Цвет как движение</div>
+    </div>
+    <div class="bt" id="bt"><span>Свет · Цвет · Тишина</span><span>Motion Study — 03 / 10</span></div>
+    <div class="rule b" id="rb"></div>
+  </div>
+</div>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const glc=document.getElementById('gl'), fx=document.getElementById('fx'), fxc=fx.getContext('2d');
+  const gl=glc.getContext('webgl',{antialias:false,preserveDrawingBuffer:true,alpha:false});
+  if(!gl){document.body.innerHTML='<h1 style="color:white">WebGL unavailable</h1>';return;}
+  const VS=`attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }`;
+  const FS=`precision highp float;
+  uniform float u_time, u_reveal; uniform vec2 u_res;
+  vec3 pal(float t){ return 0.5+0.5*cos(6.2831*(t+vec3(0.0,0.33,0.67))); }
+  void main(){
+    vec2 uv=(gl_FragCoord.xy/u_res-0.5)*vec2(u_res.x/u_res.y,1.0);
+    vec2 p=uv;
+    float t=u_time;
+    vec3 bg=mix(vec3(0.012,0.012,0.045), vec3(0.035,0.035,0.105), smoothstep(0.85,0.0,length(p*vec2(0.72,1.1))));
+    bg+=vec3(0.05,0.03,0.16)*smoothstep(0.9,0.0,length(p-vec2(-0.25,-0.1)))*0.8;
+    bg+=vec3(0.02,0.10,0.13)*smoothstep(0.9,0.0,length(p-vec2(0.35,0.2)))*0.7;
+    vec3 col=bg;
+    // five silk ribbons, each an analytic flowing curve
+    for(int i=0;i<5;i++){
+      float fi=float(i);
+      float sp=0.28+fi*0.055;
+      float yc=sin(p.x*(1.25+fi*0.21)+t*sp+fi*1.63)*(0.16+fi*0.025)
+              +sin(p.x*(2.6+fi*0.33)-t*(sp*1.4)+fi*0.8)*(0.055+fi*0.012)
+              +sin(p.x*0.7-t*0.19+fi*2.2)*0.11
+              + (fi-2.0)*0.075;
+      float d=abs(p.y-yc);
+      float thick=0.055+0.022*fi;
+      float b=exp(-pow(d/thick,2.0));
+      float fine=exp(-pow(d/(thick*0.28),2.0));
+      float phase=0.55+0.45*sin(p.x*(1.7+fi*0.31)+t*(0.45+fi*0.07)+fi*2.4);
+      vec3 c1=vec3(0.10,0.68,1.00), c2=vec3(0.55,0.28,1.00), c3=vec3(1.00,0.28,0.72), c4=vec3(0.22,1.00,0.72), c5=vec3(0.28,0.48,1.00);
+      vec3 c=c1;
+      if(i==1)c=c2; if(i==2)c=c3; if(i==3)c=c4; if(i==4)c=c5;
+      col+=c*(b*0.42+fine*0.22)*phase*(0.50+0.50*u_reveal);
+    }
+    // soft crystal dust
+    vec2 g=p*38.0+vec2(t*0.35,-t*0.18);
+    vec2 gi=floor(g), gf=fract(g)-0.5;
+    float h=fract(sin(dot(gi,vec2(127.1,311.7)))*43758.5453);
+    float glint=smoothstep(0.10,0.0,length(gf))*step(0.965,h);
+    col+=vec3(0.7,0.85,1.0)*glint*0.75*(0.4+0.6*u_reveal);
+    // vignette + tone
+    col*=1.0-0.32*smoothstep(0.45,1.02,length(uv*vec2(0.82,1.0)));
+    col=col/(1.0+col*0.22);
+    gl_FragColor=vec4(col,1.0);
+  }`;
+  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s;}
+  const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uT=gl.getUniformLocation(prog,'u_time'),uR=gl.getUniformLocation(prog,'u_reveal'),uRes=gl.getUniformLocation(prog,'u_res');
+  gl.viewport(0,0,glc.width,glc.height); gl.uniform2f(uRes,glc.width,glc.height);
+
+  const glass=document.getElementById('glass'), tp=document.getElementById('tp'), bt=document.getElementById('bt'), rt=document.getElementById('rt'), rb=document.getElementById('rb');
+  const bokeh=[]; {const R=M.rng(31); for(let i=0;i<30;i++) bokeh.push({x:R(),y:R(),r:2+R()*9,a:.10+R()*.34,ph:R()*6.28,sp:.2+R()*.5});}
+  function render(t){
+    const tt=t>=8?0:t;
+    const rev=M.appear(tt,0,8,2.15,1.35,M.ease.outCubic);
+    gl.uniform1f(uT,tt); gl.uniform1f(uR,rev); gl.drawArrays(gl.TRIANGLES,0,3);
+    fxc.clearRect(0,0,1920,1080);
+    // low vignette + additive bokeh dust
+    let vg=fxc.createRadialGradient(960,540,420,960,540,1140); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(2,2,12,.55)');
+    fxc.fillStyle=vg; fxc.fillRect(0,0,1920,1080);
+    fxc.save(); fxc.globalCompositeOperation='lighter';
+    for(const b of bokeh){
+      const x=((b.x+tt*0.008*b.sp)%1)*1920, y=((b.y+Math.sin(tt*0.4+b.ph)*0.02+1)%1)*1080;
+      const r=b.r*(1+0.2*Math.sin(tt*0.9+b.ph));
+      let g=fxc.createRadialGradient(x,y,0,x,y,r*7); g.addColorStop(0,`rgba(190,225,255,${b.a*rev})`); g.addColorStop(.35,`rgba(140,180,255,${b.a*.35*rev})`); g.addColorStop(1,'rgba(0,0,0,0)');
+      fxc.fillStyle=g; fxc.beginPath(); fxc.arc(x,y,r*7,0,Math.PI*2); fxc.fill();
+    }
+    fxc.restore();
+    const gIn=M.appear(tt,0.1,8,2.0,1.35,M.ease.outCubic);
+    const floatY=Math.sin(tt*1.05)*7*rev;
+    const sc=.91+.09*M.ease.outExpo(M.clamp(gIn));
+    glass.style.opacity=String(M.clamp(gIn*1.15));
+    glass.style.transform=`translateY(${(1-M.ease.outExpo(M.clamp(gIn)))*46+floatY}px) scale(${sc})`;
+    glass.style.filter=`blur(${(1-M.clamp(gIn))*10}px)`;
+    // sweep a thin specular over the glass edge by moving background position on ::before via custom property not trivial; use subtle border pulse
+    const lineA=M.clamp(M.appear(tt,0,8,1.2,0.95));
+    rt.style.opacity=lineA*.9; rb.style.opacity=lineA*.9; tp.style.opacity=lineA*.95; bt.style.opacity=lineA*.85;
+    tp.style.transform=`translateY(${(1-M.ease.outCubic(M.inv(tt,0,1.2)))*-10}px)`;
+    bt.style.transform=`translateY(${(1-M.ease.outCubic(M.inv(tt,0,1.2)))*10}px)`;
+  }
+  window.initScene(render,{duration:8});
+})();
+</script>
+</body>
+</html>

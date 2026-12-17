@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORBITA S1 — смарт-часы с GPS и AMOLED 1,78″</title>
+  <meta name="description" content="ORBITA S1 — смарт-часы с AMOLED 1,78″, GPS, пульсометром 24/7, защитой 5 ATM и автономностью до 12 дней. Демо-сайт для портфолио.">
+  <meta name="theme-color" content="#071224">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>ORBITA <em>S1</em></a>
+      <nav class="desk-nav" aria-label="Основная навигация"><a href="#demo">Экран</a><a href="#features">Возможности</a><a href="#specs">Характеристики</a><a href="#buy">Купить</a></nav>
+      <div class="header-actions">
+        <button class="bag-btn" type="button" data-open-drawer><span>Корзина</span><b class="cart-count" data-cart-count>0</b></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню"><span class="menu-lines" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu>
+    <div class="container">
+      <p class="eyebrow">ORBITA S1 · смарт-часы</p>
+      <nav aria-label="Мобильная навигация"><a href="#demo"><span>01</span> Экран</a><a href="#features"><span>02</span> Возможности</a><a href="#specs"><span>03</span> Характеристики</a><a href="#buy"><span>04</span> Купить</a></nav>
+      <p class="mobile-note">AMOLED 1,78″ · GPS · 5 ATM · 12 дней</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="orbit orbit-a" aria-hidden="true"></div><div class="orbit orbit-b" aria-hidden="true"></div><div class="orbit orbit-c" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Смарт-часы · GPS · 5 ATM</p>
+          <h1>ТВОЙ РИТМ<br><em>НА ОРБИТЕ.</em></h1>
+          <p class="hero-lead">Пульс, маршрут и сон — на одном экране. Заряда хватает на 12 дней, а корпус не боится воды и города.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#buy">Выбрать ORBITA S1 <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#demo">Посмотреть экран</a></div>
+          <div class="hero-chips"><span>AMOLED 1,78″</span><span>GPS</span><span>5 ATM</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-frame"><img src="assets/hero.svg" alt="Смарт-часы ORBITA S1 на орбитальном фоне"></div>
+          <div class="hud-chip hud-a"><b>12</b><span>дней</span></div>
+          <div class="hud-chip hud-b"><i></i> GPS ONLINE</div>
+        </div>
+      </div>
+      <div class="container hero-stats"><div><b>1,78″</b><span>AMOLED · 1000 нит</span></div><div><b>20</b><span>спортивных режимов</span></div><div><b>5 ATM</b><span>защита от воды</span></div><div><b>12 дней</b><span>без зарядки</span></div></div>
+    </section>
+
+    <section class="section demo" id="demo">
+      <div class="container">
+        <div class="demo-head reveal"><p class="eyebrow">Демо-интерфейс</p><h2>Посмотри, как<br><em>работает экран.</em></h2><p>Переключайте виджеты — часы на экране и подпись обновятся. Это демонстрация интерфейса, а не реальные показатели.</p></div>
+        <div class="demo-grid">
+          <div class="watch-stage reveal">
+            <div class="watch-glow" aria-hidden="true"></div>
+            <div class="watch" role="img" aria-label="Демо-экран смарт-часов ORBITA S1">
+              <div class="watch-strap top"></div>
+              <div class="watch-case">
+                <div class="watch-screen">
+                  <div class="watch-status"><span data-watch-label>ПУЛЬС</span><span>10:09</span></div>
+                  <div class="watch-main"><b data-watch-value>64</b><span data-watch-unit>уд/мин</span></div>
+                  <div class="watch-ring" data-watch-ring style="--p:72;--ring:#FF6B3D"><i></i></div>
+                  <div class="watch-foot"><span data-watch-sub>пульс в покое</span><span data-watch-icon>♥</span></div>
+                </div>
+              </div>
+              <div class="watch-strap bottom"></div>
+            </div>
+            <div class="watch-note">Демо-виджет · данные вымышлены</div>
+          </div>
+          <div class="demo-panel reveal">
+            <div class="demo-tabs" role="tablist" aria-label="Виджеты часов">
+              <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-watch="pulse">Пульс</button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-watch="steps">Шаги</button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-watch="weather">Погода</button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-watch="sleep">Сон</button>
+            </div>
+            <div class="demo-copy" aria-live="polite">
+              <span class="tag" data-demo-tag>Здоровье</span>
+              <h3 data-demo-title>Пульс 24/7</h3>
+              <p data-demo-text>Следит за пульсом днём и ночью и подсказывает, когда пора замедлиться. На экране — текущий показатель и кольцо активности.</p>
+              <ul class="demo-points" data-demo-points><li>Измерение в течение дня</li><li>Кольцо активности</li><li>Напоминание о разминке</li></ul>
+            </div>
+            <div class="demo-hint">Нажимайте на вкладки справа от часов</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="sec-head reveal"><p class="eyebrow">Возможности</p><h2>Считает всё.<br><em>Пока ты живёшь.</em></h2><p>Без лишних приложений и сложных настроек — открыл, посмотрел, пошёл дальше.</p></div>
+        <div class="feat-grid">
+          <article class="feat-card feat-big reveal"><span class="feat-n">01</span><h3>Экран, который видно всегда</h3><p>AMOLED 1,78″ с яркостью 1000 нит остаётся читаемым на солнце и не слепит ночью. Стекло 2.5D приятно на ощупь.</p><div class="feat-big-img"><img src="assets/detail.svg" alt="Смарт-часы ORBITA S1 крупным планом"></div></article>
+          <article class="feat-card feat-a reveal"><span class="feat-n">02</span><h3>GPS на борту</h3><p>Строит маршрут без телефона: бег, велосипед, поход — 20 спортивных режимов.</p></article>
+          <article class="feat-card feat-b reveal"><span class="feat-n">03</span><h3>5 ATM</h3><p>Корпус не боится воды и города. Можно мыть руки, бегать под дождём и плавать.</p></article>
+          <article class="feat-card feat-c reveal"><span class="feat-n">04</span><h3>12 дней + USB-C</h3><p>Одна зарядка на спринт и отпуск. 15 минут у USB-C добавляют ещё день работы.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="container quote-grid">
+        <p class="eyebrow">Философия ORBITA</p>
+        <blockquote>Ты не следишь за часами.<br><span>Они следят за ритмом.</span></blockquote>
+        <cite>ORBITA S1 · смарт-часы</cite>
+      </div>
+    </section>
+
+    <section class="section specs" id="specs">
+      <div class="container specs-grid">
+        <div class="specs-copy reveal"><p class="eyebrow">Характеристики</p><h2>Коротко<br><em>в цифрах.</em></h2><p>Всё главное об ORBITA S1 — на одном экране.</p></div>
+        <div class="specs-grid-list reveal">
+          <div><span>Экран</span><b>AMOLED 1,78″</b></div><div><span>Яркость</span><b>1000 нит</b></div>
+          <div><span>Стекло</span><b>2.5D</b></div><div><span>GPS</span><b>есть</b></div>
+          <div><span>Пульс</span><b>24/7</b></div><div><span>Режимы</span><b>20 спортивных</b></div>
+          <div><span>Защита</span><b>5 ATM</b></div><div><span>Автономность</span><b>до 12 дней</b></div>
+          <div><span>Зарядка</span><b>USB-C</b></div><div><span>Дополнительно</span><b>15 минут = день работы</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section buy" id="buy">
+      <div class="container buy-grid">
+        <div class="buy-media reveal"><div class="buy-frame"><img src="assets/hero.svg" alt="Смарт-часы ORBITA S1"></div><span class="buy-tag">5 ATM</span></div>
+        <div class="buy-copy reveal">
+          <p class="eyebrow">На связи с ритмом</p>
+          <h2>ПОЙМАЙ<br><em>СВОЙ РИТМ.</em></h2>
+          <p>ORBITA S1 · AMOLED 1,78″ · GPS · до 12 дней работы. Пульс, маршрут и сон на одном экране.</p>
+          <ul class="buy-list"><li>AMOLED 1,78″, 1000 нит</li><li>GPS и 20 спортивных режимов</li><li>Пульс 24/7 и защита 5 ATM</li><li>До 12 дней, зарядка USB-C</li></ul>
+          <div class="buy-price"><b>17 900 ₽</b><span>демо-цена</span></div>
+          <button class="btn btn-primary btn-block buy-btn" type="button" data-add data-name="Смарт-часы ORBITA S1" data-variant="S1" data-price="17900">Выбрать ORBITA S1 <span aria-hidden="true">→</span></button>
+          <p class="buy-note">Демо-концепт для портфолио · характеристики и цена вымышлены</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top"><a class="brand footer-brand" href="#top"><span class="brand-dot"></span>ORBITA <em>S1</em></a><p>Пульс, маршрут и сон — на одном экране.</p><a href="mailto:hello@orbita.example">hello@orbita.example</a></div>
+    <div class="container footer-bottom"><span>© 2026 ORBITA S1 · демо-сайт</span><span>Портфолио MultiTool</span></div>
+  </footer>
+
+  <div class="drawer" data-drawer aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="cart-head"><b>Корзина</b><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть корзину">×</button></div>
+      <div class="cart-items" data-cart-items></div>
+      <div class="cart-foot"><div class="cart-total"><span>Итого</span><b data-cart-total>0 ₽</b></div><button class="btn btn-primary btn-block" type="button" data-checkout>Оформить демо-заказ</button><p class="cart-note">Демо-корзина портфолио: оплата и доставка не подключены.</p></div>
+    </aside>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СТРОКА A5 — ежедневник без дат, 160 страниц</title>
+  <meta name="description" content="СТРОКА A5 — ежедневник без дат: 160 страниц в точку, бумага 90 г/м², твёрдая обложка, ляссе, карман и резинка. Демо-сайт для портфолио.">
+  <meta name="theme-color" content="#f4efe3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <div class="issue-bar"><div class="container issue-row"><span>Ежедневник без дат</span><span>Выпуск 01 · A5</span><span>160 страниц в точку</span></div></div>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#top">СТРОКА <span>A5</span></a>
+      <nav class="desk-nav" aria-label="Основная навигация"><a href="#try">Попробовать</a><a href="#inside">Что внутри</a><a href="#buy">Купить</a></nav>
+      <div class="header-actions">
+        <a class="header-buy" href="#buy">Купить · 1 290 ₽</a>
+        <button class="bag-btn" type="button" data-open-drawer aria-label="Открыть корзину"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cart-count" data-cart-count>0</b></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню"><span class="menu-lines" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu>
+    <div class="container">
+      <p class="eyebrow">СТРОКА A5 · ежедневник без дат</p>
+      <nav aria-label="Мобильная навигация"><a href="#try"><span>01</span> Попробовать</a><a href="#inside"><span>02</span> Что внутри</a><a href="#buy"><span>03</span> Купить</a></nav>
+      <p class="mobile-note">160 страниц · бумага 90 г/м² · твёрдая обложка</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Ежедневник без дат · A5</p>
+          <h1>ЗАПИСЫВАЙ.<br><em>НЕ ЗАБЫВАЙ.</em></h1>
+          <p class="hero-lead">Ежедневник для мыслей, планов и списков: 160 страниц плотной бумаги, твёрдая обложка и ляссе, которое всегда на месте.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#buy">Выбрать СТРОКА A5 <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#try">Попробовать страницу</a></div>
+          <div class="hero-chips"><span>A5</span><span>160 страниц</span><span>бумага 90 г/м²</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-ghost" aria-hidden="true">01</div>
+          <div class="hero-frame"><img src="assets/hero.svg" alt="Ежедневник СТРОКА A5"></div>
+          <span class="hero-sticker">без дат — начинай с любого дня</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section try" id="try">
+      <div class="container">
+        <div class="try-head reveal"><p class="eyebrow">Попробовать страницу</p><h2>Начни с одной строки.<br><em>Прямо здесь.</em></h2><p>Выберите режим страницы и напишите что-нибудь. Это демо-блокнот — текст останется только в вашем браузере до перезагрузки.</p></div>
+        <div class="try-grid">
+          <div class="page-mock reveal">
+            <div class="page-toolbar">
+              <div class="mode-tabs" role="tablist" aria-label="Тип страницы">
+                <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="plan">План</button>
+                <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="ideas">Идеи</button>
+                <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="list">Список</button>
+              </div>
+              <span class="page-no" data-page-no>01</span>
+            </div>
+            <div class="page-sheet">
+              <p class="page-date" data-page-date>План на день · без даты</p>
+              <h3 class="page-title" data-page-title>Что важно сделать сегодня?</h3>
+              <label class="sr-only" for="note-area">Текст на странице</label>
+              <textarea id="note-area" class="page-area" maxlength="420" placeholder="Например: 09:00 — позвонить. 12:00 — обед без телефона. Вечером — 20 минут книги."></textarea>
+              <div class="page-toplines" aria-hidden="true"></div>
+            </div>
+            <div class="page-foot"><span data-page-hint>Совет: 3 главные задачи на день.</span><span class="page-dots" aria-hidden="true">• • •</span></div>
+          </div>
+          <div class="try-side reveal">
+            <div class="counter-card">
+              <p class="eyebrow">Ваша страница</p>
+              <div class="counter-row"><span>Строк</span><b data-count-lines>0</b></div>
+              <div class="counter-row"><span>Знаков</span><b data-count-chars>0</b></div>
+              <div class="counter-row"><span>Лимит</span><b>420</b></div>
+              <button class="btn btn-ghost btn-block" type="button" data-clear-note>Очистить страницу</button>
+            </div>
+            <div class="try-note"><h3>Почему без дат?</h3><p>Не хотите выбрасывать пустые страницы после отпуска или пропущенной недели? Начинайте с любого дня и используйте столько разворотов, сколько нужно.</p><ul><li>160 страниц в точку</li><li>Плотная бумага 90 г/м²</li><li>Ляссе и карман для мелочей</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section inside" id="inside">
+      <div class="container inside-grid">
+        <div class="inside-copy reveal">
+          <p class="eyebrow">Что внутри</p>
+          <h2>Всё, что нужно<br><em>для порядка.</em></h2>
+          <p>Без лишних полей, мелких клеток и страниц, которые жалко испортить.</p>
+          <div class="inside-rows">
+            <div><span>01</span><b>Формат A5</b><p>Удобно носить в сумке и рюкзаке.</p><strong>A5</strong></div>
+            <div><span>02</span><b>Блок</b><p>160 страниц в точку.</p><strong>160</strong></div>
+            <div><span>03</span><b>Бумага</b><p>Плотная, приятная перу — 90 г/м².</p><strong>90 г/м²</strong></div>
+            <div><span>04</span><b>Детали</b><p>Ляссе, карман и резинка.</p><strong>3 в 1</strong></div>
+          </div>
+        </div>
+        <div class="inside-art reveal"><img src="assets/detail.svg" alt="Детали ежедневника СТРОКА A5"><span class="inside-label">твёрдая обложка</span></div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="container quote-grid reveal"><p class="eyebrow">Девиз</p><blockquote>Хороший план начинается <em>с одной строки.</em></blockquote><cite>СТРОКА A5 · ежедневник без дат</cite></div>
+    </section>
+
+    <section class="buy" id="buy">
+      <div class="container buy-grid">
+        <div class="buy-media reveal"><div class="buy-frame"><img src="assets/detail.svg" alt="Ежедневник СТРОКА A5"></div><span class="buy-tag">A5 · 160 страниц</span></div>
+        <div class="buy-copy reveal">
+          <p class="eyebrow">Чистый лист</p>
+          <h2>НАЧНИ<br><em>С ЧИСТОГО ЛИСТА.</em></h2>
+          <p>СТРОКА A5 · 160 страниц · бумага 90 г/м² · твёрдая обложка. Без дат, с ляссе, карманом и резинкой.</p>
+          <ul class="buy-list"><li>160 страниц в точку</li><li>Бумага 90 г/м² не просвечивает</li><li>Твёрдая обложка держит форму</li><li>Ляссе, карман и резинка</li></ul>
+          <div class="buy-price"><b>1 290 ₽</b><span>демо-цена</span></div>
+          <button class="btn btn-primary btn-block buy-btn" type="button" data-add data-name="Ежедневник СТРОКА A5" data-variant="A5" data-price="1290">Выбрать СТРОКА A5 <span aria-hidden="true">→</span></button>
+          <p class="buy-note">Демо-концепт для портфолио · характеристики и цена вымышлены</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top"><a class="brand footer-brand" href="#top">СТРОКА <span>A5</span></a><p>Хороший план начинается с одной строки.</p><a href="mailto:hello@stroka.example">hello@stroka.example</a></div>
+    <div class="container footer-bottom"><span>© 2026 СТРОКА A5 · демо-сайт</span><span>Портфолио MultiTool</span></div>
+  </footer>
+
+  <div class="drawer" data-drawer aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="cart-head"><b>Корзина</b><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть корзину">×</button></div>
+      <div class="cart-items" data-cart-items></div>
+      <div class="cart-foot"><div class="cart-total"><span>Итого</span><b data-cart-total>0 ₽</b></div><button class="btn btn-primary btn-block" type="button" data-checkout>Оформить демо-заказ</button><p class="cart-note">Демо-корзина портфолио: оплата и доставка не подключены.</p></div>
+    </aside>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
