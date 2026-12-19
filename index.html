@@ -625,14 +625,49 @@ body::after{opacity:.06;mix-blend-mode:screen}
 ::-webkit-scrollbar-track{background:#0c0e12}
 ::-webkit-scrollbar-thumb{background:#262c37;border-radius:99px;border:2px solid #0c0e12}
 ::-webkit-scrollbar-thumb:hover{background:#343c4b}
+/* hero copy bigger + abstract */
+.hero-copy{max-width:680px}
+.hero-name{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.04em;color:#fff}
+.hero-digital{font-size:clamp(84px,13.5vw,190px);line-height:.84;letter-spacing:-.07em}
+.hero-motto{display:block;font-family:var(--display);font-weight:500;font-size:clamp(24px,3vw,42px);letter-spacing:-.03em;line-height:1.12;color:#cdd2da;margin-top:14px}
+.hero-motto em{font-style:normal;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero-roles{font-size:12.5px;letter-spacing:.18em;color:#aeb4bf;margin-top:18px}
+.hero-lead{font-size:17.5px;line-height:1.75;color:var(--graphite);max-width:50ch}
+/* abstract stage: no portrait, gyroscope + orbs */
+.hero-stage{width:min(100%,520px);aspect-ratio:1;margin:0 auto;position:relative}
+.hero-3d,.hero-fallback{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(220px,22vw,300px);aspect-ratio:1;border-radius:50%;z-index:3;pointer-events:none}
+.gyro{position:absolute;top:50%;left:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;border:1px solid rgba(255,255,255,.22);pointer-events:none;z-index:2;animation:gyroSpin 18s linear infinite}
+.gyro::before,.gyro::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed rgba(255,255,255,.16)}
+.gyro::after{inset:34px;border-style:solid;border-color:rgba(255,255,255,.28);box-shadow:0 0 30px rgba(160,170,190,.12)}
+.gyro--1{width:220px;height:220px;margin:-110px 0 0 -110px;animation-duration:22s}
+.gyro--2{width:300px;height:300px;margin:-150px 0 0 -150px;animation-direction:reverse;animation-duration:30s;border-color:rgba(255,255,255,.12)}
+.gyro--3{width:380px;height:380px;margin:-190px 0 0 -190px;animation-duration:40s;border-color:rgba(255,255,255,.08)}
+@keyframes gyroSpin{to{transform:rotate(360deg)}}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,rgba(150,160,190,.55) 40%,rgba(90,100,120,.08) 72%);box-shadow:0 0 30px rgba(190,200,220,.35),inset 0 0 18px rgba(255,255,255,.6);pointer-events:none;animation:orbFloat 9s ease-in-out infinite}
+.orb--1{width:34px;height:34px;top:8%;left:12%;animation-delay:0s}
+.orb--2{width:22px;height:22px;top:66%;right:6%;animation-delay:-3s}
+.orb--3{width:16px;height:16px;bottom:8%;left:26%;animation-delay:-5.5s}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-spark{position:absolute;width:14px;height:14px;pointer-events:none;opacity:.8;animation:sparkBlink 4s ease-in-out infinite}
+.hero-spark--1{top:22%;right:10%;animation-delay:-1s}
+.hero-spark--2{bottom:18%;right:24%;animation-delay:-2.6s}
+@keyframes sparkBlink{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+/* remove old portrait styles */
+.portrait-frame,.portrait-sheen,.portrait-tag,.chip{display:none!important}
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  .gyro,.orb,.hero-spark{animation:none!important}
+}
 @media (max-width:1365px){.chip{display:none}}
 @media (max-width:1180px){.nav-links{gap:24px}}
-@media (max-width:980px){.hero-inner{grid-template-columns:1fr}.hero-visual{order:-1;justify-content:center}.hero-stage{width:min(76vw,372px);margin:0 auto}}
+@media (max-width:980px){.hero-inner{grid-template-columns:1fr}.hero-visual{order:0;justify-content:center}.hero-stage{width:min(70vw,420px);margin:0 auto}}
 @media (max-width:700px){
   .section{padding:64px 0}
   .hero{padding:104px 0 58px}
-  .hero-digital{font-size:clamp(62px,19vw,92px)}
-  .hero-stage{width:min(76vw,350px)}
+  .hero-digital{font-size:clamp(64px,19vw,96px)}
+  .hero-stage{width:min(78vw,340px)}
+  .hero-3d,.hero-fallback{width:clamp(180px,50vw,240px)}
+  .gyro--3{width:290px;height:290px;margin:-145px 0 0 -145px}
   .work-grid{gap:16px}
   .project,.project--cards,.project--avito{grid-column:span 12}
   .project-media,.project--tall .project-media{aspect-ratio:16/11}
@@ -717,6 +752,7 @@ body::after{opacity:.06;mix-blend-mode:screen}
         <h1 class="hero-title">
           <span class="hero-name">tima.ugansk</span>
           <span class="hero-digital chrome-text">Digital</span>
+          <span class="hero-motto">проекты, которые <em>продают</em></span>
         </h1>
         <p class="hero-roles">
           Создаю
@@ -727,7 +763,7 @@ body::after{opacity:.06;mix-blend-mode:screen}
         </p>
         <p class="hero-lead">Дизайн, разработка, тексты и менеджмент. Собираю digital-проекты от идеи до готового результата: сайты, карточки товаров, визуал и автоматизацию.</p>
         <div class="hero-cta">
-          <a class="btn btn--dark" href="#work">Смотреть работы <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+          <a class="btn btn--chrome" href="#work">Смотреть работы <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
           <a class="btn btn--ghost" href="https://t.me/tima_ugansk" target="_blank" rel="noopener noreferrer">Написать в Telegram <svg aria-hidden="true"><use href="#i-tg"/></svg></a>
         </div>
         <div class="hero-socials">
@@ -742,27 +778,14 @@ body::after{opacity:.06;mix-blend-mode:screen}
         <div class="hero-stage" id="heroStage">
           <img class="hero-fallback" src="assets/chrome-star.webp" alt="" aria-hidden="true" width="520" height="520">
           <canvas class="hero-3d" id="chrome3d" aria-hidden="true"></canvas>
-          <div class="portrait-frame">
-            <img src="assets/tima-hero.webp" alt="Тима — digital-специалист: дизайн, разработка, тексты и менеджмент" width="1080" height="1350" fetchpriority="high">
-            <div class="portrait-sheen" aria-hidden="true"></div>
-            <a class="portrait-tag" href="#contact">tima.ugansk <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
-          </div>
-          <div class="chip chip--1">
-            <span class="chip-icon" aria-hidden="true"><svg><use href="#i-design"/></svg></span>
-            <span><strong>Дизайн</strong><small>Сайты, баннеры, презентации</small></span>
-          </div>
-          <div class="chip chip--2">
-            <span class="chip-icon" aria-hidden="true"><svg><use href="#i-code"/></svg></span>
-            <span><strong>Разработка</strong><small>Веб-сайты, автоматизация</small></span>
-          </div>
-          <div class="chip chip--3">
-            <span class="chip-icon" aria-hidden="true"><svg><use href="#i-text"/></svg></span>
-            <span><strong>Тексты</strong><small>Копирайтинг, статьи, описания</small></span>
-          </div>
-          <div class="chip chip--4">
-            <span class="chip-icon" aria-hidden="true"><svg><use href="#i-chart"/></svg></span>
-            <span><strong>Менеджмент</strong><small>Проекты, аналитика, организация</small></span>
-          </div>
+          <div class="gyro gyro--1" aria-hidden="true"></div>
+          <div class="gyro gyro--2" aria-hidden="true"></div>
+          <div class="gyro gyro--3" aria-hidden="true"></div>
+          <div class="orb orb--1" aria-hidden="true"></div>
+          <div class="orb orb--2" aria-hidden="true"></div>
+          <div class="orb orb--3" aria-hidden="true"></div>
+          <div class="hero-spark hero-spark--1" aria-hidden="true"></div>
+          <div class="hero-spark hero-spark--2" aria-hidden="true"></div>
         </div>
       </div>
     </div>
