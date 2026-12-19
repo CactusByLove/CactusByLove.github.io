@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-u6SsEjeAaMWxVCR0fjTOdWVUqHhBYnsHcpqfswsHELs='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-VT21mk58DMF6SSo6Gxt3hbw+46I/xE6StsmWYh1/h6M='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
 <title>Тима — Digital Project | Дизайн, разработка, тексты</title>
@@ -221,30 +221,38 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 .filter:hover{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.05)}
 .filter.is-active{background:#f4f5f7;color:#1b1e25;border-color:#f4f5f7}
 .filter span{font-size:10px;opacity:.55;letter-spacing:.06em}
-.work-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-.project{position:relative;grid-column:span 6;border-radius:24px;background:#20242c;border:1px solid rgba(255,255,255,.08);overflow:hidden;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s;display:flex;flex-direction:column}
+.work-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.project{position:relative;grid-column:span 6;border-radius:26px;background:linear-gradient(165deg,#232730 0%,#181b21 100%);border:1px solid rgba(255,255,255,.09);overflow:hidden;transition:transform .45s var(--ease),border-color .35s,box-shadow .45s;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .project--cards{grid-column:span 6}
 .project--avito{grid-column:span 6}
-.project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);box-shadow:0 24px 54px rgba(0,0,0,.32)}
+.project:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.22);box-shadow:0 30px 64px rgba(0,0,0,.38)}
 .project.is-hidden{display:none}
 .project.pop{animation:popIn .5s var(--ease)}
 @keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
-.project-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#2a2f38}
+.project-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#13161b;padding:12px;border-bottom:1px solid rgba(255,255,255,.06)}
 .project--tall .project-media{aspect-ratio:4/5}
-.project-media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .5s;filter:saturate(.95) contrast(.99)}
+.project-media .cover{position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#2b303a 0%,#191c22 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.35)}
+.project-media .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% -10%,rgba(255,255,255,.14),transparent 55%),radial-gradient(80% 60% at 85% 110%,rgba(255,255,255,.05),transparent 60%);z-index:1;pointer-events:none}
+.project-media .cover::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);z-index:2;opacity:.7}
+.project-media img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .5s;filter:saturate(.96) contrast(1.01)}
 .project--tall .project-media img{object-position:center 22%}
-.project:hover .project-media img{transform:scale(1.035);filter:saturate(1) contrast(1)}
-.project-badge{position:absolute;top:14px;left:14px;z-index:2;padding:6px 11px;border-radius:999px;background:rgba(21,24,30,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);color:#f4f5f7;font-size:10.5px;font-weight:500;letter-spacing:.06em;white-space:nowrap}
-.project-cta{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.9);color:#1b1e25;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .35s var(--ease),background .3s}
+.project:hover .project-media img{transform:scale(1.04);filter:saturate(1.02) contrast(1.03)}
+.project-author{position:absolute;bottom:12px;left:12px;right:12px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px 7px 13px;border-radius:12px;background:rgba(10,12,16,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s var(--ease)}
+.project:hover .project-author{opacity:1;transform:none}
+.project-author small{font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#e8eaef}
+.project-author svg{width:13px;height:13px;color:#f4f5f7;flex-shrink:0}
+.project-badge{position:absolute;top:12px;left:12px;z-index:2;padding:6px 11px;border-radius:999px;background:rgba(10,12,16,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);color:#f4f5f7;font-size:10.5px;font-weight:500;letter-spacing:.06em;white-space:nowrap}
+.project-num{position:absolute;right:14px;bottom:-12px;z-index:1;font-family:var(--display-x);font-weight:800;font-size:clamp(80px,8.6vw,132px);letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.05);pointer-events:none;user-select:none}
+.project-cta{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(244,245,247,.92);color:#1b1e25;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .35s var(--ease),background .3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .project:hover .project-cta{transform:translateY(-2px);background:#fff}
 .project-cta svg{width:13px;height:13px}
-.project-info{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 21px 22px}
-.project-info h3{font-family:var(--display);font-weight:600;font-size:clamp(18px,1.45vw,21px);letter-spacing:-.025em;line-height:1.24;color:#f5f6f8}
+.project-info{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 22px 24px;position:relative}
+.project-info h3{font-family:var(--display);font-weight:600;font-size:clamp(19px,1.5vw,22px);letter-spacing:-.025em;line-height:1.24;color:#f5f6f8}
 .project-info p{margin-top:6px;color:#b3b8c1;font-size:13.8px;line-height:1.55}
-.project-arrow{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;flex-shrink:0;color:#d5d8de;transition:background .3s,color .3s,transform .35s var(--ease),border-color .3s}
+.project-arrow{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;flex-shrink:0;color:#d5d8de;transition:background .3s,color .3s,transform .35s var(--ease),border-color .3s}
 .project:hover .project-arrow{background:#f4f5f7;color:#1b1e25;border-color:#f4f5f7;transform:rotate(45deg)}
 .project-arrow svg{width:15px;height:15px}
-.project-open{position:absolute;inset:0;z-index:3;border-radius:24px}
+.project-open{position:absolute;inset:0;z-index:3;border-radius:26px}
 .work-note{margin-top:22px;color:#8f95a0;font-size:12.5px;letter-spacing:.02em}
 
 /* about */
@@ -317,6 +325,10 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 .modal-body::-webkit-scrollbar{width:8px}
 .modal-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
 .case-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-bottom:24px}
+.case-author{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:22px;padding:11px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);font-size:12.5px;letter-spacing:.02em;color:#cdd1d8}
+.case-author svg{width:14px;height:14px;color:#e6e9ef;flex-shrink:0}
+.case-author a{color:#f5f6f8;font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:color .25s}
+.case-author a:hover{color:#fff}
 .case-block h3{font-family:var(--display);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a9aeb7;margin-bottom:10px;font-weight:600}
 .case-block p{font-size:15px;line-height:1.72;color:#d7dae0}
 .case-list{display:grid;gap:8px}
@@ -637,12 +649,16 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
         <button class="filter" type="button" data-filter="web" aria-pressed="false">Web <span>01</span></button>
       </div>
 
-      <div class="work-grid" id="workGrid">
+<div class="work-grid" id="workGrid">
         <article class="project project--cards reveal" data-category="design">
           <div class="project-media">
-            <img src="assets/projects/cards-01.webp" alt="Обложка проекта «Карточки товаров, которые продают»" width="1200" height="900">
-            <span class="project-badge">01 / Дизайн · Тексты</span>
+            <div class="cover">
+              <img src="assets/projects/cards-01.webp" alt="Обложка проекта «Карточки товаров, которые продают»" width="1200" height="900">
+              <span class="project-num" aria-hidden="true">01</span>
+            </div>
+            <span class="project-badge">Дизайн · Тексты</span>
             <span class="project-cta">Открыть кейс <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            <span class="project-author"><small>Работа Тимы · tima.ugansk</small><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
           </div>
           <div class="project-info">
             <div>
@@ -656,9 +672,13 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 
         <article class="project project--avito reveal" data-category="design" data-delay="70">
           <div class="project-media">
-            <img src="assets/projects/avito-01.webp" alt="Обложка проекта «Инфографика для Avito»" width="1100" height="825">
-            <span class="project-badge">02 / Дизайн · Тексты</span>
+            <div class="cover">
+              <img src="assets/projects/avito-01.webp" alt="Обложка проекта «Инфографика для Avito»" width="1100" height="825">
+              <span class="project-num" aria-hidden="true">02</span>
+            </div>
+            <span class="project-badge">Дизайн · Тексты</span>
             <span class="project-cta">Открыть кейс <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            <span class="project-author"><small>Работа Тимы · tima.ugansk</small><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
           </div>
           <div class="project-info">
             <div>
@@ -672,9 +692,13 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 
         <article class="project project--tall reveal" data-category="content" data-delay="0">
           <div class="project-media">
-            <img src="assets/projects/reel-01.webp" alt="Кадр из reels «Карточка не продаёт?»" width="720" height="1280">
-            <span class="project-badge">03 / Видео</span>
+            <div class="cover">
+              <img src="assets/projects/reel-01.webp" alt="Кадр из reels «Карточка не продаёт?»" width="720" height="1280">
+              <span class="project-num" aria-hidden="true">03</span>
+            </div>
+            <span class="project-badge">Видео · Reels</span>
             <span class="project-cta">Смотреть <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            <span class="project-author"><small>Работа Тимы · tima.ugansk</small><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
           </div>
           <div class="project-info">
             <div>
@@ -688,9 +712,13 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 
         <article class="project project--tall reveal" data-category="motion" data-delay="70">
           <div class="project-media">
-            <img src="assets/projects/avatar-poster.jpg" alt="Кадр из анимированного chrome-аватара tima.ugansk" width="720" height="720">
-            <span class="project-badge">04 / Motion</span>
+            <div class="cover">
+              <img src="assets/projects/avatar-poster.jpg" alt="Кадр из анимированного chrome-аватара tima.ugansk" width="720" height="720">
+              <span class="project-num" aria-hidden="true">04</span>
+            </div>
+            <span class="project-badge">Motion</span>
             <span class="project-cta">Смотреть <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            <span class="project-author"><small>Работа Тимы · tima.ugansk</small><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
           </div>
           <div class="project-info">
             <div>
@@ -699,15 +727,19 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
             </div>
             <span class="project-arrow" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg></span>
           </div>
-<button class="project-open" type="button" data-open="avatar" aria-label="Открыть кейс: Анимированный аватар"></button>
+          <button class="project-open" type="button" data-open="avatar" aria-label="Открыть кейс: Анимированный аватар"></button>
         </article>
 
         <article class="project project--avito reveal" data-category="motion" data-delay="0">
           <a class="project-open" href="motion-portfolio/index.html" aria-label="Открыть моушн-портфолио: 10 работ"></a>
           <div class="project-media">
-            <img src="motion-portfolio/posters/01-chrome-bloom.jpg" alt="Обложка моушн-портфолио: Chrome Bloom" width="1600" height="900" loading="lazy">
-            <span class="project-badge">05 / Motion · Портфолио</span>
+            <div class="cover">
+              <img src="motion-portfolio/posters/01-chrome-bloom.jpg" alt="Обложка моушн-портфолио: Chrome Bloom" width="1600" height="900" loading="lazy">
+              <span class="project-num" aria-hidden="true">05</span>
+            </div>
+            <span class="project-badge">Motion · Портфолио</span>
             <span class="project-cta">Смотреть каталог <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            <span class="project-author"><small>Работа Тимы · tima.ugansk</small><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
           </div>
           <div class="project-info">
             <div>
@@ -721,9 +753,13 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
         <article class="project project--cards reveal" data-category="design" data-delay="70">
           <a class="project-open" href="logos-portfolio/index.html" aria-label="Открыть портфолио логотипов: 20 знаков"></a>
           <div class="project-media">
-            <img src="logos-portfolio/contact-sheet.jpg" alt="Контактный лист портфолио логотипов" width="1600" height="900" loading="lazy">
-            <span class="project-badge">06 / Дизайн · Логотипы</span>
+            <div class="cover">
+              <img src="logos-portfolio/contact-sheet.jpg" alt="Контактный лист портфолио логотипов" width="1600" height="900" loading="lazy">
+              <span class="project-num" aria-hidden="true">06</span>
+            </div>
+            <span class="project-badge">Дизайн · Логотипы</span>
             <span class="project-cta">Смотреть каталог <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            <span class="project-author"><small>Работа Тимы · tima.ugansk</small><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
           </div>
           <div class="project-info">
             <div>
@@ -737,9 +773,13 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
         <article class="project project--avito reveal" data-category="design" data-delay="0">
           <a class="project-open" href="logos-2d-3d/index.html" aria-label="Открыть 2D/3D-брендинг: 20 брендов"></a>
           <div class="project-media">
-            <img src="logos-2d-3d/contact-sheet.jpg" alt="Контактный лист 2D/3D-логотипов" width="1600" height="900" loading="lazy">
-            <span class="project-badge">07 / Дизайн · 2D/3D</span>
+            <div class="cover">
+              <img src="logos-2d-3d/contact-sheet.jpg" alt="Контактный лист 2D/3D-логотипов" width="1600" height="900" loading="lazy">
+              <span class="project-num" aria-hidden="true">07</span>
+            </div>
+            <span class="project-badge">Дизайн · 2D/3D</span>
             <span class="project-cta">Смотреть каталог <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            <span class="project-author"><small>Работа Тимы · tima.ugansk</small><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
           </div>
           <div class="project-info">
             <div>
@@ -753,9 +793,13 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
         <article class="project project--cards reveal" data-category="web" data-delay="70">
           <a class="project-open" href="sites-portfolio/index.html" aria-label="Открыть портфолио сайтов: 14 концептов"></a>
           <div class="project-media">
-            <img src="sites-portfolio/preview-hub-desktop.jpg" alt="Обложка портфолио сайтов: 14 концептов" width="1600" height="900" loading="lazy">
-            <span class="project-badge">08 / Web · Сайты</span>
+            <div class="cover">
+              <img src="sites-portfolio/preview-hub-desktop.jpg" alt="Обложка портфолио сайтов: 14 концептов" width="1600" height="900" loading="lazy">
+              <span class="project-num" aria-hidden="true">08</span>
+            </div>
+            <span class="project-badge">Web · Сайты</span>
             <span class="project-cta">Смотреть каталог <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            <span class="project-author"><small>Работа Тимы · tima.ugansk</small><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
           </div>
           <div class="project-info">
             <div>
@@ -1120,6 +1164,7 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
     var list = p.points.map(function(item){ return "<li>" + esc(item) + "</li>"; }).join("");
     var tags = p.tags.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("");
     modalBody.innerHTML =
+      '<p class="case-author"><svg aria-hidden="true"><use href="#i-spark"/></svg> Автор проекта: Тима · <a href="https://t.me/tima_ugansk" target="_blank" rel="noopener noreferrer">tima.ugansk</a> · 2026</p>' +
       '<div class="case-grid">' +
         '<div class="case-block"><h3>Задача</h3><p>' + esc(p.task) + '</p><div class="case-tags">' + tags + '</div></div>' +
         '<div class="case-block"><h3>Что внутри</h3><ul class="case-list">' + list + '</ul></div>' +
